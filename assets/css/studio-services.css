@@ -1,0 +1,188 @@
+/* Pulls /graphics and /branding onto the dark studio system without rewriting their galleries. */
+body.graphics-page,
+body.branding-page {
+  background: #101114;
+  color: #f3efe8;
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+}
+body.graphics-page::before,
+body.graphics-page::after,
+body.branding-page::before,
+body.branding-page::after { content: none; display: none; }
+body.graphics-page .ticker,
+body.graphics-page .sticky-cta,
+body.branding-page .marquee,
+body.branding-page .sticky-cta { display: none; }
+body.graphics-page section,
+body.branding-page section {
+  padding: 56px 0;
+  scroll-margin-top: 24px;
+  background: transparent;
+}
+body.graphics-page h1,
+body.graphics-page h2,
+body.graphics-page h3,
+body.graphics-page .eyebrow,
+body.graphics-page .button,
+body.graphics-page .label,
+body.graphics-page b,
+body.branding-page h1,
+body.branding-page h2,
+body.branding-page h3,
+body.branding-page .eyebrow,
+body.branding-page .button,
+body.branding-page .label,
+body.branding-page b {
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+body.graphics-page .section-title,
+body.graphics-page .statement-large,
+body.graphics-page .edge-title,
+body.graphics-page .cta-panel h2,
+body.graphics-page .work-copy h3,
+body.branding-page .section-title,
+body.branding-page .case-title,
+body.branding-page .final-panel h2 {
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+body.graphics-page .metric strong,
+body.graphics-page .process-step b,
+body.graphics-page .service-card b,
+body.branding-page .scope-card h3 {
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-transform: none;
+}
+body.graphics-page .deliverables li,
+body.graphics-page .deliverables-grid,
+body.branding-page .scope-card,
+body.branding-page .final-panel {
+  background: #18191d;
+  color: #f3efe8;
+}
+body.graphics-page .deliverables li,
+body.graphics-page .deliverables li b,
+body.graphics-page .metric span,
+body.graphics-page .service-card p,
+body.graphics-page .process-step p {
+  color: #d5d3d8;
+}
+body.graphics-page .section-copy,
+body.graphics-page .statement-large,
+body.graphics-page .service-card p,
+body.graphics-page .process-step p,
+body.graphics-page .edge-copy,
+body.graphics-page .cta-panel p,
+body.graphics-page .metric span,
+body.graphics-page .deliverables li,
+body.branding-page .section-copy,
+body.branding-page .scope-card p,
+body.branding-page .case-copy,
+body.branding-page .final-panel p {
+  color: #b6b5b8;
+  font-weight: 400;
+}
+body.graphics-page .eyebrow,
+body.branding-page .eyebrow { color: #7bdee7; font-size: 12px; font-weight: 650; letter-spacing: .14em; }
+body.graphics-page .services,
+body.graphics-page .deliverables,
+body.graphics-page .edge,
+body.graphics-page .cta,
+body.branding-page .scope {
+  background: transparent;
+  border-color: #414247;
+}
+body.graphics-page .service-card,
+body.graphics-page .process-step,
+body.graphics-page .cta-panel,
+body.graphics-page .edge-panel,
+body.graphics-page .note,
+body.graphics-page .logo-crosslink,
+body.graphics-page .work-nav a,
+body.branding-page .scope-card,
+body.branding-page .final-panel {
+  background: #18191d;
+  color: #f3efe8;
+  border-color: #414247;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.graphics-page .service-card::after,
+body.branding-page .scope-card::after {
+  color: rgba(243, 239, 232, .08);
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 2.4rem;
+}
+body.graphics-page .edge-panel { background: #18191d; color: #f3efe8; }
+body.graphics-page .edge-panel::before,
+body.branding-page .case-study::before { display: none; }
+body.graphics-page .campaign-feature {
+  background: #18191d;
+  color: #f3efe8;
+  border-color: #414247;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.graphics-page .button,
+body.graphics-page .button.electric,
+body.graphics-page .button.alt,
+body.branding-page .button,
+body.branding-page .button.blue,
+body.branding-page .button.alt {
+  border-radius: 0;
+  border: 0;
+  background: #f3efe8;
+  color: #101114;
+  box-shadow: none;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+body.graphics-page .button::after,
+body.branding-page .button::after,
+body.branding-page .eyebrow::before { display: none; }
+body.graphics-page .button.alt,
+body.branding-page .button.alt {
+  background: transparent;
+  color: #7bdee7;
+  border: 1px solid #414247;
+}
+body.graphics-page .button:hover,
+body.branding-page .button:hover { background: #7bdee7; color: #101114; transform: none; }
+body.graphics-page .work-tags li,
+body.graphics-page .label,
+body.branding-page .label {
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+body.graphics-page .work-nav a { font-weight: 600; letter-spacing: 0; text-transform: none; }
+body.graphics-page .gallery-title,
+body.graphics-page .gallery-note,
+body.graphics-page .graphics-portfolio-link,
+body.branding-page .case-study,
+body.branding-page .case-list li { color: #f3efe8; }
+body.graphics-page footer.site-footer,
+body.branding-page footer.site-footer { padding-bottom: 25px; text-align: left; }
+body.branding-page .case-study { background: transparent; }
+body.branding-page .hero-title span,
+body.graphics-page .hero-title span,
+body.branding-page .section-title span,
+body.graphics-page .edge-title span,
+body.graphics-page .cta-panel h2 span,
+body.branding-page .final-panel h2 span {
+  color: #bf8af0;
+  text-shadow: none;
+}
