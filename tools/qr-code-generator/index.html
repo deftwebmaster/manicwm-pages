@@ -89,7 +89,7 @@
     .container {
       width: min(1320px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 28px 0 76px;
+      padding: 18px 0 56px;
       position: relative;
       z-index: 1;
     }
@@ -99,7 +99,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 46px;
+      margin-bottom: 18px;
     }
 
     .back-link,
@@ -123,65 +123,22 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
-      gap: 28px;
-      align-items: end;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      color: var(--violet);
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 940px;
-      font-size: clamp(3.15rem, 8vw, 6.9rem);
-      font-weight: 950;
-      line-height: 0.9;
-      letter-spacing: 0;
       margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 5px;
     }
 
     .hero-copy {
       color: var(--muted);
-      max-width: 780px;
-      font-size: clamp(1rem, 2vw, 1.18rem);
+      font-size: 0.95rem;
     }
 
-    .trust-row {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.5rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(21, 25, 35, 0.72);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 850;
-    }
-
-    .pill span {
-      color: var(--cyan);
-      font-family: var(--mono);
-      font-weight: 950;
-    }
-
-    .hero-card,
     .panel,
     .preview-panel {
       border: 1px solid var(--border);
@@ -190,47 +147,16 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-card {
-      overflow: hidden;
-    }
-
-    .hero-card-row {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 14px;
-      padding: 16px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .hero-card-row:last-child {
-      border-bottom: 0;
-    }
-
-    .hero-card-row span {
-      color: var(--cyan);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 950;
-      text-transform: uppercase;
-    }
-
-    .hero-card-row strong {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 0.95rem;
-    }
-
-    .hero-card-row p {
-      color: var(--faint);
-      font-size: 0.84rem;
-    }
-
     .studio {
       display: grid;
       grid-template-columns: minmax(350px, 0.92fr) minmax(0, 1.08fr);
+      grid-template-areas: "builder preview" "design preview";
       gap: 18px;
       align-items: start;
     }
+
+    .builder-stack { grid-area: builder; }
+    .design-stack { grid-area: design; }
 
     .stack {
       display: grid;
@@ -520,6 +446,7 @@
     }
 
     .preview-panel {
+      grid-area: preview;
       position: sticky;
       top: 18px;
     }
@@ -527,7 +454,7 @@
     .qr-stage {
       display: grid;
       place-items: center;
-      min-height: 520px;
+      min-height: 210px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background:
@@ -543,7 +470,7 @@
     }
 
     canvas {
-      max-width: 100%;
+      max-width: min(100%, 380px);
       height: auto;
       border-radius: 8px;
       box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
@@ -678,9 +605,9 @@
     }
 
     @media (max-width: 1050px) {
-      .hero,
       .studio {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "builder" "preview" "design";
       }
 
       .preview-panel {
@@ -695,19 +622,17 @@
       }
 
       .top-nav {
-        margin-bottom: 40px;
+        margin-bottom: 14px;
       }
 
-      h1 {
-        font-size: clamp(2.8rem, 13vw, 4.2rem);
+      .studio,
+      .builder-stack {
+        gap: 12px;
       }
 
-      .hero-card {
-        display: none;
-      }
-
-      .type-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .panel,
+      .preview-panel {
+        padding: 16px;
       }
 
       .form-grid,
@@ -717,12 +642,21 @@
       }
 
       .qr-stage {
-        min-height: 360px;
+        min-height: 0;
         padding: 16px;
+      }
+
+      canvas {
+        max-width: min(100%, 240px);
       }
 
       .action-row .btn {
         flex: 1 1 140px;
+      }
+    }
+    @media (min-width: 360px) and (max-width: 720px) {
+      .type-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
   </style>
@@ -735,44 +669,12 @@
     </nav>
 
     <header class="hero">
-      <div>
-        <p class="eyebrow">QR code studio</p>
-        <h1>Make QR codes people can actually trust and scan.</h1>
-        <p class="hero-copy">Build QR codes for links, Wi-Fi, contacts, email, SMS, events, maps, and custom payloads. Style them, add a logo, check scan readiness, and export crisp PNG or SVG without uploading anything.</p>
-        <div class="trust-row" aria-label="Tool details">
-          <span class="pill"><span>01</span> Local-only</span>
-          <span class="pill"><span>02</span> PNG + SVG export</span>
-          <span class="pill"><span>03</span> Scan safety checks</span>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-label="QR studio capabilities">
-        <div class="hero-card-row">
-          <span>Payload</span>
-          <div>
-            <strong>Use-case builders</strong>
-            <p>URL, Wi-Fi, vCard, email, SMS, phone, event, location, and raw text.</p>
-          </div>
-        </div>
-        <div class="hero-card-row">
-          <span>Design</span>
-          <div>
-            <strong>Brandable output</strong>
-            <p>Colors, quiet zone, module shape, finder style, logo upload, and center labels.</p>
-          </div>
-        </div>
-        <div class="hero-card-row">
-          <span>Export</span>
-          <div>
-            <strong>Production-ready files</strong>
-            <p>Download PNG, SVG, copy the image, or copy the encoded payload.</p>
-          </div>
-        </div>
-      </aside>
+      <h1>QR Code Generator</h1>
+      <p class="hero-copy">Create QR codes right in your browser.</p>
     </header>
 
     <main class="studio">
-      <div class="stack">
+      <div class="stack builder-stack">
         <section class="panel" aria-labelledby="type-title">
           <div class="panel-header">
             <h2 class="panel-title" id="type-title">Content Type</h2>
@@ -948,7 +850,46 @@
             <button class="btn btn-primary btn-large" id="generateBtn" type="button">Generate QR Code</button>
           </div>
         </section>
+      </div>
 
+      <aside class="preview-panel" aria-labelledby="preview-title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="preview-title">Preview And Export</h2>
+          <span class="panel-kicker" id="statusText">Ready</span>
+        </div>
+
+        <div class="qr-stage" id="qrStage">
+          <canvas id="qrCanvas" class="hidden" width="1024" height="1024"></canvas>
+          <div class="placeholder" id="placeholder">
+            <div class="placeholder-mark">QR</div>
+            <p>Generate a QR code to preview scan readiness and exports.</p>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-top: 16px;">
+          <button class="btn btn-success" id="downloadPngBtn" type="button" disabled>Download PNG</button>
+          <button class="btn btn-secondary" id="downloadSvgBtn" type="button" disabled>Download SVG</button>
+          <button class="btn btn-secondary" id="copyPngBtn" type="button" disabled>Copy PNG</button>
+        </div>
+
+        <div class="output-details">
+          <div class="metric"><span>Version</span><strong id="metricVersion">-</strong></div>
+          <div class="metric"><span>Modules</span><strong id="metricModules">-</strong></div>
+          <div class="metric"><span>Characters</span><strong id="metricChars">-</strong></div>
+          <div class="metric"><span>Contrast</span><strong id="metricContrast">-</strong></div>
+        </div>
+
+        <div class="readiness-list" id="readinessList">
+          <div class="readiness-row"><span class="dot warn"></span><span>Generate a QR code to run scan-readiness checks.</span></div>
+        </div>
+
+        <div class="payload-box">
+          <button class="btn btn-secondary copy-payload" id="copyPayloadBtn" type="button">Copy Payload</button>
+          <textarea id="payloadOutput" readonly spellcheck="false"></textarea>
+        </div>
+      </aside>
+
+      <div class="stack design-stack">
         <section class="panel" aria-labelledby="design-title">
           <div class="panel-header">
             <h2 class="panel-title" id="design-title">Design</h2>
@@ -1061,42 +1002,6 @@
         </section>
       </div>
 
-      <aside class="preview-panel" aria-labelledby="preview-title">
-        <div class="panel-header">
-          <h2 class="panel-title" id="preview-title">Preview And Export</h2>
-          <span class="panel-kicker" id="statusText">Ready</span>
-        </div>
-
-        <div class="qr-stage" id="qrStage">
-          <canvas id="qrCanvas" class="hidden" width="1024" height="1024"></canvas>
-          <div class="placeholder" id="placeholder">
-            <div class="placeholder-mark">QR</div>
-            <p>Generate a QR code to preview scan readiness and exports.</p>
-          </div>
-        </div>
-
-        <div class="output-details">
-          <div class="metric"><span>Version</span><strong id="metricVersion">-</strong></div>
-          <div class="metric"><span>Modules</span><strong id="metricModules">-</strong></div>
-          <div class="metric"><span>Characters</span><strong id="metricChars">-</strong></div>
-          <div class="metric"><span>Contrast</span><strong id="metricContrast">-</strong></div>
-        </div>
-
-        <div class="readiness-list" id="readinessList">
-          <div class="readiness-row"><span class="dot warn"></span><span>Generate a QR code to run scan-readiness checks.</span></div>
-        </div>
-
-        <div class="action-row" style="margin-top: 16px;">
-          <button class="btn btn-success" id="downloadPngBtn" type="button" disabled>Download PNG</button>
-          <button class="btn btn-secondary" id="downloadSvgBtn" type="button" disabled>Download SVG</button>
-          <button class="btn btn-secondary" id="copyPngBtn" type="button" disabled>Copy PNG</button>
-        </div>
-
-        <div class="payload-box">
-          <button class="btn btn-secondary copy-payload" id="copyPayloadBtn" type="button">Copy Payload</button>
-          <textarea id="payloadOutput" readonly spellcheck="false"></textarea>
-        </div>
-      </aside>
     </main>
   </div>
 
