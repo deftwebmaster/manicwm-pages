@@ -3,7 +3,7 @@
  * script.js
  *
  * Handles URL validation, loading state, Worker calls, report rendering,
- * optional Turnstile, share/copy actions, and post-report lead capture.
+ * optional Turnstile and report sharing.
  */
 
 /* ── Config ───────────────────────────────────────────────── */
@@ -43,9 +43,6 @@ const copySummaryBtn  = document.getElementById('copySummaryBtn');
 const shareReportBtn  = document.getElementById('shareReportBtn');
 const shareUrlWrap    = document.getElementById('shareUrlWrap');
 const shareUrlInput   = document.getElementById('shareUrlInput');
-const leadForm        = document.getElementById('leadForm');
-const leadStatus      = document.getElementById('leadStatus');
-const leadSubmitBtn   = document.getElementById('leadSubmitBtn');
 const turnstileWrap   = document.getElementById('turnstileWrap');
 
 let _loadingTimer = null;
@@ -65,7 +62,6 @@ urlInput.addEventListener('input', () => {
 newAuditBtn.addEventListener('click', resetToForm);
 copySummaryBtn.addEventListener('click', copyReportSummary);
 shareReportBtn.addEventListener('click', copyShareLink);
-leadForm.addEventListener('submit', handleLeadSubmit);
 
 document.addEventListener('DOMContentLoaded', () => {
   initTurnstile();
@@ -158,21 +154,6 @@ async function fetchAuditReport(url) {
 
 async function fetchSavedReport(reportId) {
   const resp = await fetch(workerEndpoint(`/report/${encodeURIComponent(reportId)}`));
-  return parseJsonResponse(resp);
-}
-
-async function postLead(payload) {
-  if (USE_MOCK) {
-    await wait(650);
-    return { ok: true };
-  }
-
-  const resp = await fetch(workerEndpoint('/lead'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-
   return parseJsonResponse(resp);
 }
 
@@ -300,7 +281,6 @@ function renderReport(url, payload) {
   document.getElementById('finalRecText').textContent = report.finalRecommendation || '';
   updateDynamicCta(score, report.topFixes || []);
   updateShareUi(shareUrl);
-  primeLeadMessage(score, report.topFixes || []);
 
   reportSection.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -370,15 +350,6 @@ function updateShareUi(shareUrl) {
   }
 }
 
-function primeLeadMessage(score, fixes) {
-  const leadMessage = document.getElementById('leadMessage');
-  const topThree = fixes.slice(0, 3).map(f => f.issue).filter(Boolean);
-  leadMessage.value = topThree.length
-    ? `I want help fixing these audit priorities: ${topThree.join(', ')}. Current score: ${score}/100.`
-    : `I want help improving this site. Current score: ${score}/100.`;
-  leadStatus.textContent = '';
-}
-
 /* ── Report Actions ─────────────────────────────────────── */
 async function copyReportSummary() {
   if (!_currentReport) return;
@@ -412,48 +383,6 @@ function buildReportSummary(state) {
     report.finalRecommendation || '',
     state.shareUrl ? `\nShare link: ${state.shareUrl}` : '',
   ].filter(Boolean).join('\n');
-}
-
-/* ── Lead Capture ───────────────────────────────────────── */
-async function handleLeadSubmit(e) {
-  e.preventDefault();
-  if (!_currentReport) return;
-
-  const name = document.getElementById('leadName').value.trim();
-  const email = document.getElementById('leadEmail').value.trim();
-  const message = document.getElementById('leadMessage').value.trim();
-  const wantsCopy = document.getElementById('leadWantsCopy').checked;
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    leadStatus.textContent = 'Please enter a valid email address.';
-    return;
-  }
-
-  leadSubmitBtn.disabled = true;
-  leadStatus.textContent = 'Sending...';
-
-  try {
-    await postLead({
-      name,
-      email,
-      message,
-      wantsCopy,
-      url: _currentReport.url,
-      reportId: _currentReport.shareId,
-      shareUrl: _currentReport.shareUrl,
-      score: _currentReport.report.overallScore,
-      topFixes: (_currentReport.report.topFixes || []).slice(0, 5),
-      summary: _currentReport.report.summary,
-    });
-
-    leadStatus.textContent = 'Got it. Your audit was sent over.';
-    leadForm.classList.add('lead-form-sent');
-  } catch (err) {
-    console.error('[SiteRescue] Lead error:', err);
-    leadStatus.textContent = err.message || 'Could not send that yet. Please text Matt directly.';
-  } finally {
-    leadSubmitBtn.disabled = false;
-  }
 }
 
 /* ── Shared Report Loading ───────────────────────────────── */
@@ -519,9 +448,6 @@ function resetToForm() {
   if (scoreCircle) scoreCircle.style.strokeDashoffset = '377';
 
   _currentReport = null;
-  leadForm.reset();
-  leadForm.classList.remove('lead-form-sent');
-  leadStatus.textContent = '';
   urlInput.value = '';
   urlInput.focus();
 
@@ -570,10 +496,6 @@ function flashButton(btn, label) {
   const oldText = btn.textContent;
   btn.textContent = label;
   setTimeout(() => { btn.textContent = oldText; }, 1400);
-}
-
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 /* ── Mock Data (local testing) ───────────────────────────── */

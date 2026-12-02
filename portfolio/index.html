@@ -36,7 +36,6 @@
   <script src="assets/portfolio.js?v=20261107-5" defer></script>
   <link rel="stylesheet" href="../assets/css/project-stories.css?v=20261107-8c">
   <link rel="stylesheet" href="../assets/css/project-inquiry.css?v=20261107-7a">
-  <script src="../assets/js/project-inquiry.js?v=20261107-7" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"Selected Work — ManicWebmaster","url":"https://manicwebmaster.com/portfolio/","description":"Websites, logos, graphic design, immersive worlds, and web tools by Matt Livingston.","author":{"@type":"Person","name":"Matt Livingston","url":"https://manicwebmaster.com/","telephone":"+17202766701"}}
   </script>
@@ -636,18 +635,10 @@
 <!-- PROJECT CONTACT START -->
     <section class="project-contact" id="contact" aria-labelledby="contact-title">
       <div class="project-contact-copy"><h2 id="contact-title">Have something<br>in mind?</h2><p>A small fix, a fresh start, or something a little unusual. Tell me what you’re working on. You’ll talk directly with Matt Livingston.</p><p class="reply-note">I’ll reply by the next business day.</p><p>Your quote will explain the work, deliverables, revision scope, timing, and price before any paid work begins.</p><div class="project-contact-links"><a href="mailto:matt@manicwebmaster.com?subject=New%20project%20inquiry">matt@manicwebmaster.com</a><div class="project-contact-phone"><a href="tel:+17202766701" aria-label="Call Matt at (720) 276-6701">(720) 276-6701</a><a href="sms:+17202766701">Send a text</a></div></div></div>
-      <form class="project-form" data-project-inquiry data-success-path="sent/" id="portfolio-inquiry-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="project-form-title">
-        <h3 id="project-form-title">Tell me about your project</h3><p class="project-form-intro">A rough idea is a good start. Fields marked * are required.</p>
-        <input type="hidden" name="access_key" value="76d3174e-7220-44c3-9180-7226dadcfdf7"><input type="hidden" name="subject" value="New Project Inquiry - ManicWebmaster Portfolio"><input type="hidden" name="from_name" value="ManicWebmaster Project Inquiry"><input type="hidden" name="redirect" value="https://manicwebmaster.com/portfolio/sent/"><input type="hidden" name="campaign_source" value="portfolio-page"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="landing_page" value="https://manicwebmaster.com/portfolio/"><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
-        <div class="project-fields">
-          <div class="project-field"><label for="project-name">Your name *</label><input id="project-name" name="name" autocomplete="name" maxlength="120" required></div>
-          <div class="project-field"><label for="project-email">Email address *</label><input id="project-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-          <div class="project-field"><label for="project-business">Business or project name <span class="project-optional">(optional)</span></label><input id="project-business" name="business_name" autocomplete="organization" maxlength="200"></div>
-          <div class="project-field"><label for="project-website">Your website <span class="project-optional">(optional)</span></label><input id="project-website" name="website" type="text" inputmode="url" placeholder="example.com" maxlength="500"></div>
-          <div class="project-field project-field-full"><label for="project-service">What do you need? *</label><select id="project-service" name="service" required><option value="" selected disabled>Choose the closest match</option><option value="website-fix">A website fix or update</option><option value="website-design">A new website or redesign</option><option value="logos">A logo or logo refresh</option><option value="graphics">Menus, flyers, cards, or other graphics</option><option value="branding">A coordinated brand identity</option><option value="world-building">An immersive or world-building project</option><option value="other">Something else / I’m still figuring it out</option></select></div>
-          <div class="project-field project-field-full"><label for="project-message">Tell me about your project *</label><textarea id="project-message" name="message" rows="5" maxlength="10000" placeholder="What do you need? What’s getting in the way? Share your idea, any deadline, and where you’d like to take it." required></textarea></div>
-        </div><button class="project-submit" type="submit">Send my project inquiry</button><p class="project-form-note">No obligation. Sending this form does not authorize paid work. Please don’t include passwords or sensitive account information.</p><p class="project-form-note">Matt uses these details to respond and discuss your project. Web3Forms processes the form to deliver your inquiry by email.</p><p class="project-form-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
-      </form>
+      <div class="project-form" id="portfolio-inquiry-form">
+        <h3>Tell me about your project</h3>
+        <a class="project-submit" href="/#homepage-inquiry-form">Start a project inquiry <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <!-- PROJECT CONTACT END -->
   </main>
