@@ -43,6 +43,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://manicwebmaster.com/tools/qr-generator/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://manicwebmaster.com/tools/site-rescue/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
