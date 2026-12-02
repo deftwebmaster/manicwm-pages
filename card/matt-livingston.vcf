@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Livingston;Matt;;;
+FN:Matt Livingston
+ORG:ManicWebmaster
+TITLE:Founder & Web Developer
+TEL;TYPE=WORK,VOICE,CELL:+14693687662
+EMAIL;TYPE=INTERNET,WORK:matt@manicwebmaster.com
+URL:https://manicwebmaster.com/
+END:VCARD
