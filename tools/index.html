@@ -20,7 +20,7 @@
   })(window,document,'script','dataLayer','GTM-P5JRHLTZ');</script>
   <!-- End Google Tag Manager -->
   <title>Free Web Tools — ManicWebmaster</title>
-  <meta name="description" content="Free web tools for small business owners: a hero section builder, favicon generator, social share card maker, QR code generator, and website trust audit. By ManicWebmaster." />
+  <meta name="description" content="Free web tools for small business owners: a hero section builder, favicon generator, social share card maker and QR code generator. By ManicWebmaster." />
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -270,7 +270,7 @@
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -314,7 +314,6 @@
     .tool-card:hover::before { opacity: 1; }
 
     .card-1, .card-5 { --card-accent: var(--cyan); }
-    .card-2 { --card-accent: var(--violet); }
     .card-3 { --card-accent: var(--cyan); }
     .card-4 { --card-accent: var(--violet); }
 
@@ -365,7 +364,6 @@
       transition: background 0.2s, border-color 0.2s;
     }
 
-    .card-2 .card-badge,
     .card-4 .card-badge {
       color: var(--violet);
       background: var(--violet-dim);
@@ -377,7 +375,6 @@
       border-color: rgba(0, 229, 255, 0.3);
     }
 
-    .card-2:hover .card-badge,
     .card-4:hover .card-badge {
       background: rgba(139, 92, 246, 0.18);
       border-color: rgba(139, 92, 246, 0.3);
@@ -593,10 +590,6 @@
     /* =========================================
        RESPONSIVE
     ========================================= */
-    @media (max-width: 1100px) {
-      .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
     @media (max-width: 860px) {
       .tools-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -647,14 +640,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ManicWebmaster">
   <meta property="og:title" content="Free Web Tools — ManicWebmaster">
-  <meta property="og:description" content="Free, practical web tools for business owners: hero sections, favicons, share cards, QR codes, and a website trust audit.">
+  <meta property="og:description" content="Free, practical web tools for business owners: hero sections, favicons, share cards, and QR codes.">
   <meta property="og:url" content="https://manicwebmaster.com/tools/">
   <meta property="og:image" content="https://manicwebmaster.com/tools/tools-social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Web Tools — ManicWebmaster">
-  <meta name="twitter:description" content="Free, practical web tools for business owners: hero sections, favicons, share cards, QR codes, and a website trust audit.">
+  <meta name="twitter:description" content="Free, practical web tools for business owners: hero sections, favicons, share cards, and QR codes.">
   <meta name="twitter:image" content="https://manicwebmaster.com/tools/tools-social.jpg">
   <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
 </head>
@@ -669,7 +662,7 @@
   ===================== -->
   <header class="site-header wrap">
     <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="#hire">Contact</a></nav>
+    <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
   </header>
 
   <!-- =====================
@@ -682,7 +675,7 @@
       <p class="hero-sub anim anim-d3">Practical web tools built by a designer who actually ships.</p>
       <div class="hero-meta anim anim-d4">
         <div class="hero-stat">
-          <strong>5</strong>
+          <strong>4</strong>
           tools available
         </div>
         <div class="hero-divider"></div>
@@ -742,44 +735,6 @@
           </div>
           <div class="card-footer">
             <a href="/tools/launch-hero/" class="card-btn">
-              Open Tool <span class="arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- ── Card 2: Site Rescue ── -->
-        <div class="tool-card card-2 anim anim-d3">
-          <div class="card-visual">
-            <!-- Abstract: audit scan lines + alert -->
-            <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Scan line animation hint -->
-              <rect x="14" y="16" width="152" height="58" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
-              <!-- Scan rows -->
-              <rect x="22" y="24" width="90" height="4" rx="1" fill="rgba(255,255,255,0.06)"/>
-              <rect x="22" y="32" width="70" height="4" rx="1" fill="rgba(255,255,255,0.06)"/>
-              <rect x="22" y="40" width="110" height="4" rx="1" fill="rgba(255,255,255,0.06)"/>
-              <rect x="22" y="48" width="55" height="4" rx="1" fill="rgba(255,255,255,0.06)"/>
-              <!-- Issue markers -->
-              <rect x="118" y="30" width="32" height="7" rx="2" fill="rgba(255,80,80,0.15)" stroke="rgba(255,80,80,0.3)" stroke-width="1"/>
-              <circle cx="122" cy="33" r="1.5" fill="rgba(255,80,80,0.8)"/>
-              <rect x="125" y="31.5" width="20" height="2" rx="1" fill="rgba(255,80,80,0.4)"/>
-              <rect x="118" y="46" width="32" height="7" rx="2" fill="rgba(255,180,0,0.12)" stroke="rgba(255,180,0,0.25)" stroke-width="1"/>
-              <circle cx="122" cy="49" r="1.5" fill="rgba(255,180,0,0.8)"/>
-              <rect x="125" y="47.5" width="14" height="2" rx="1" fill="rgba(255,180,0,0.4)"/>
-              <!-- Score indicator -->
-              <circle cx="155" cy="20" r="9" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.4)" stroke-width="1"/>
-              <text x="155" y="24" text-anchor="middle" font-size="7" fill="#8B5CF6" font-family="monospace" font-weight="700">42</text>
-              <!-- Active scan line -->
-              <rect x="14" y="40" width="152" height="1" rx="0.5" fill="rgba(139,92,246,0.4)" opacity="0.6"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <span class="card-badge">Audit</span>
-            <h3 class="card-name">Site Rescue</h3>
-            <p class="card-tagline">Audit your website and expose what's killing conversions.</p>
-          </div>
-          <div class="card-footer">
-            <a href="/tools/site-rescue/" class="card-btn">
               Open Tool <span class="arrow">→</span>
             </a>
           </div>
@@ -869,7 +824,7 @@
 
         <div class="tool-card card-5 anim anim-d6">
           <div class="card-visual">
-            <img src="/tools/qr-generator/icon.svg" width="76" height="76" alt="">
+            <img src="/tools/qr-code-generator/icon.svg" width="76" height="76" alt="">
           </div>
           <div class="card-body">
             <span class="card-badge">Utilities</span>
@@ -877,7 +832,7 @@
             <p class="card-tagline">Make QR codes for links, Wi-Fi, and contacts. Add a logo and download PNG or SVG.</p>
           </div>
           <div class="card-footer">
-            <a href="/tools/qr-generator/" class="card-btn" aria-label="Open QR Code Generator">
+            <a href="/tools/qr-code-generator/" class="card-btn" aria-label="Open QR Code Generator">
               Open Tool <span class="arrow" aria-hidden="true">→</span>
             </a>
           </div>
@@ -939,7 +894,7 @@
   <!-- =====================
        FOOTER
   ===================== -->
-  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/tools/site-rescue/">Site Rescue</a></li><li><a href="/tools/favicon-forge/">Favicon Forge</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/tools/favicon-forge/">Favicon Forge</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
 
 <script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
