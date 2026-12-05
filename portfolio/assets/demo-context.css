@@ -1,0 +1,6 @@
+/* Portfolio navigation is isolated from each fictional brand's own components. */
+.mw-demo-context{position:relative;z-index:10000;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.5rem;padding:10px 16px;background:#101114;color:#e9eaee;font:14px/1.5 system-ui,sans-serif;text-align:center;isolation:isolate}
+.mw-demo-context a{color:#6de5eb;text-decoration:underline;text-underline-offset:3px}.mw-demo-context a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* Fixed demo headers would cover the context strip. Keep navigation in flow. */
+.mw-demo-context{z-index:auto}
+.mw-demo-context ~ .site-header,.home .mw-demo-context ~ .site-header{position:sticky;top:0}
