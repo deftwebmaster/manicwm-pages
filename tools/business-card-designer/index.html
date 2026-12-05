@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Business Card Maker &amp; Designer | CardCraft by ManicWebmaster</title>
+  <meta name="description" content="Design professional, double-sided business cards for free. Customize templates, add your logo and QR code, and export high-resolution, print-ready artwork. No signup or watermarks.">
+  <link rel="canonical" href="https://manicwebmaster.com/tools/business-card-designer/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#101114">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:title" content="CardCraft · Free Business Card Designer">
+  <meta property="og:description" content="Create double-sided business cards with editable templates, logos, QR codes, and print-ready exports.">
+  <meta property="og:url" content="https://manicwebmaster.com/tools/business-card-designer/">
+  <meta property="og:image" content="https://manicwebmaster.com/tools/business-card-designer/cardcraft-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CardCraft by ManicWebmaster with a dark teal Northline Studio business card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CardCraft · Free Business Card Designer">
+  <meta name="twitter:description" content="Make a great first impression. Design and export double-sided business cards for free.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/tools/business-card-designer/cardcraft-social.jpg">
+  <meta name="twitter:image:alt" content="CardCraft by ManicWebmaster with a dark teal Northline Studio business card">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CardCraft",
+      "description": "Free browser-based business card designer with editable double-sided templates, QR codes, and high-resolution print exports.",
+      "url": "https://manicwebmaster.com/tools/business-card-designer/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "ManicWebmaster", "url": "https://manicwebmaster.com/" }
+    }
+  </script>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <script src="../qr-code-generator/vendor/qrcode.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#studio">Skip to the designer</a>
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+  <main class="cardcraft">
+    <section class="intro shell" aria-labelledby="title">
+      <div>
+        <div class="breadcrumb"><a href="/tools/">Free tools</a><span aria-hidden="true">/</span><span>Business Card Designer</span></div>
+        <h1 id="title">CardCraft<span aria-hidden="true">.</span></h1>
+      </div>
+      <p>Make a great first impression.<br><span>Design both sides, add your details, and export for print.</span></p>
+    </section>
+    <noscript><p class="shell">Enable JavaScript to use the CardCraft designer.</p></noscript>
+    <section id="studio" class="editor shell" aria-label="CardCraft design studio">
+      <div class="toolbar">
+        <div class="toolbar-group project-controls">
+          <details class="project-menu" id="project-menu">
+            <summary><span data-icon="folder"></span> Project <span data-icon="chevron"></span></summary>
+            <div>
+              <button data-action="new">New project</button>
+              <button data-action="import">Open project file</button>
+              <button data-action="save">Save project file</button>
+              <button data-action="reset">Reset project</button>
+            </div>
+          </details>
+          <span class="toolbar-divider"></span>
+          <button class="icon-button" id="undo" data-action="undo" aria-label="Undo" title="Undo (Ctrl or Command + Z)" data-icon="undo" disabled></button>
+          <button class="icon-button" id="redo" data-action="redo" aria-label="Redo" title="Redo (Ctrl or Command + Shift + Z)" data-icon="redo" disabled></button>
+        </div>
+        <div class="side-controls">
+          <div class="segmented" role="group" aria-label="Card side">
+            <button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button>
+          </div>
+          <details class="project-menu side-menu" id="side-menu">
+            <summary aria-label="Card side options" title="Card side options"><span data-icon="more"></span></summary>
+            <div>
+              <button data-action="copy-side" id="copy-side">Copy front to back</button>
+              <button data-action="swap">Swap front and back</button>
+              <button data-action="clear-side">Clear this side</button>
+            </div>
+          </details>
+        </div>
+        <div class="toolbar-group view-controls">
+          <button data-action="preview" class="quiet-button"><span data-icon="eye"></span><span>Preview</span></button>
+          <button data-action="export" class="primary-button"><span data-icon="download"></span><span>Export</span></button>
+        </div>
+      </div>
+      <div class="editor-grid">
+        <aside class="panel library" aria-label="Design library">
+          <button class="drawer-toggle" id="library-toggle" aria-expanded="false" aria-controls="library-body"><span data-icon="layout"></span> Design library <span data-icon="chevron"></span></button>
+          <div class="drawer-body" id="library-body">
+            <div class="panel-tabs" role="group" aria-label="Library section">
+              <button data-library="templates" aria-pressed="true">Templates</button><button data-library="elements" aria-pressed="false">Elements</button><button data-library="info" aria-pressed="false">Info</button>
+            </div>
+            <div class="panel-scroll">
+              <section id="library-templates" class="library-section" aria-label="Templates">
+                <div class="panel-heading"><h2>Templates</h2><p>Pick a layout to make your own.</p></div>
+                <div id="template-list"></div>
+              </section>
+              <section id="library-elements" class="library-section" aria-label="Elements" hidden>
+                <div class="panel-heading"><h2>Add an element</h2><p>Insert it on the current side.</p></div>
+                <div id="element-list"></div>
+              </section>
+              <section id="library-info" class="library-section" aria-label="Business information" hidden>
+                <div class="panel-heading"><h2>Business info</h2><p>Linked fields update on both sides.</p></div>
+                <div id="info-fields" class="form-stack"></div>
+              </section>
+            </div>
+          </div>
+        </aside>
+        <div class="workbench">
+          <div class="workbench-top"><span id="surface-label">Front design</span><span class="draft-status" id="draft-status">Opening local draft…</span></div>
+          <div id="viewport" class="viewport">
+            <div id="surface" class="surface">
+              <canvas id="artwork" aria-hidden="true"></canvas>
+              <canvas id="overlay" tabindex="0" aria-label="Card canvas. Use Layers to select elements with the keyboard. Use arrow keys to move a selected element." aria-describedby="selection-status"></canvas>
+            </div>
+          </div>
+          <div class="workspace-controls">
+            <div class="zoom-controls" role="group" aria-label="Canvas zoom">
+              <button data-action="zoom-out" aria-label="Zoom out">−</button><button id="zoom-value" data-action="zoom-fit" title="Fit canvas" aria-label="Fit canvas">Fit</button><button data-action="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+            <span id="card-dimensions" class="dimensions"></span>
+            <details class="project-menu guides-menu" id="guides-menu">
+              <summary><span data-icon="guides"></span> Guides <span data-icon="chevron"></span></summary>
+              <div>
+                <label><input id="guide-bleed" type="checkbox"> Bleed</label>
+                <label><input id="guide-trim" type="checkbox" checked> Trim</label>
+                <label><input id="guide-safe" type="checkbox" checked> Safe area</label>
+                <label><input id="guide-center" type="checkbox"> Center</label>
+                <label><input id="guide-snap" type="checkbox" checked> Snap to guides</label>
+              </div>
+            </details>
+          </div>
+        </div>
+        <aside class="panel inspector" aria-label="Design inspector">
+          <button class="drawer-toggle" id="inspector-toggle" aria-expanded="false" aria-controls="inspector-body"><span data-icon="sliders"></span> Design inspector <span data-icon="chevron"></span></button>
+          <div class="drawer-body" id="inspector-body">
+            <div class="panel-tabs" role="group" aria-label="Inspector section">
+              <button data-inspector="design" aria-pressed="true">Design</button><button data-inspector="brand" aria-pressed="false">Brand</button><button data-inspector="layers" aria-pressed="false">Layers</button>
+            </div>
+            <div class="panel-scroll" id="inspector-scroll">
+              <section id="inspector-design" aria-label="Design properties">
+                <div id="card-settings"></div>
+                <div id="selection-settings"></div>
+              </section>
+              <section id="inspector-brand" aria-label="Brand settings" hidden></section>
+              <section id="inspector-layers" aria-label="Layers" hidden></section>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="editor-footer">
+        <span><span data-icon="shield"></span> Draft stored in this browser</span>
+        <span id="selection-status" role="status">Choose an element to edit it.</span>
+        <a href="#print-guide">Print guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <input id="project-file" type="file" accept=".json,application/json" hidden>
+      <input id="art-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    </section>
+
+    <section id="print-guide" class="shell guide" aria-labelledby="guide-title">
+      <div class="guide-intro"><h2 id="guide-title">From screen to print.</h2><p>CardCraft handles the dimensions. A few choices help your finished cards look the way you expect.</p></div>
+      <div class="guide-steps">
+        <article><h3>Start with a layout</h3><p>Choose a template or a blank card. Add your information in the Info tab, then click any element to move or customize it. Switch between Front and Back to build each side.</p></article>
+        <article><h3>Choose the right size</h3><p>US cards are 3.5 × 2 in. European and UK cards here are 85 × 55 mm. Square cards are 2.5 × 2.5 in. CardCraft supports landscape and portrait.</p></article>
+        <article><h3>Leave room for the cut</h3><p>Trim is the finished edge. Extend edge-to-edge artwork into the bleed so slight cuts don’t leave slivers. Keep text and logos inside the safe area. The US defaults are ⅛ in on each edge for bleed and safe margins.</p></article>
+        <article><h3>Check your QR code</h3><p>Use a dark code on a light plain background with four clear modules on every edge. Aim for at least ¾ in and leave more room for dense codes. Use the export checks and scan a print proof at actual size.</p></article>
+      </div>
+      <div class="guide-faq">
+        <h2>Common questions</h2>
+        <details><summary>What should I send to a print shop?</summary><p>Confirm the shop’s preferred size, bleed, crop marks, and file type. CardCraft’s PDF uses exact physical dimensions with trim and bleed boxes and one page per chosen side. The PDF contains lossless RGB artwork. Ask the printer about color conversion if it requires CMYK or PDF/X.</p></details>
+        <details><summary>How big are the exported images?</summary><p>A US landscape card at 300 DPI is 1050 × 600 px trimmed or 1125 × 675 px with the default bleed. At 600 DPI it’s 2100 × 1200 px trimmed or 2250 × 1350 px with bleed. Crop marks are available in PDF exports.</p></details>
+        <details><summary>Can I use CardCraft without an account?</summary><p>Yes. It’s free, with no watermarks or account. CardCraft processes artwork on your device. The browser draft may be lost if you clear site data. Save an editable project file to keep a copy with both sides and embedded images.</p></details>
+        <details><summary>Can I print just one side?</summary><p>Yes. Select Front only or Back only when you export. Both sides are available as a two-page PDF or as individual artwork files in a ZIP.</p></details>
+      </div>
+      <aside class="services-note"><div><h2>Need something more custom?</h2><p>ManicWebmaster creates logos, brand identities, websites, and digital experiences for small businesses.</p></div><a href="/branding/">Explore branding services <span aria-hidden="true">↗</span></a></aside>
+    </section>
+  </main>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">Export artwork</h2><button data-close aria-label="Close export" data-icon="close"></button></div>
+    <div class="dialog-content">
+      <div class="export-fields">
+        <label>Format<select id="export-format"><option value="pdf">Print PDF</option><option value="png">PNG</option><option value="jpg">JPEG</option><option value="svg">SVG</option><option value="zip">ZIP package</option><option value="json">Editable project</option></select></label>
+        <label id="export-zip-field" hidden>Images in ZIP<select id="export-zip"><option value="png">PNG</option><option value="jpg">JPEG</option><option value="svg">SVG</option></select></label>
+        <label data-artwork-export>Sides<select id="export-sides"><option value="both">Front and back</option><option value="front">Front only</option><option value="back">Back only</option></select></label>
+        <label data-artwork-export>Artwork edges<select id="export-edges"><option value="bleed">Full bleed</option><option value="trim">Trimmed</option></select></label>
+        <label data-artwork-export>Resolution<select id="export-dpi"><option value="300">300 DPI</option><option value="600">600 DPI</option></select></label>
+      </div>
+      <label class="check-row" id="export-marks-field"><input id="export-marks" type="checkbox"> Add crop marks outside the artwork</label>
+      <p id="export-summary"></p>
+      <div id="preflight" class="preflight" aria-live="polite"></div>
+    </div>
+    <div class="dialog-actions"><button class="quiet-button" data-close>Cancel</button><button id="download" class="primary-button" disabled><span data-icon="download"></span> Download</button></div>
+  </dialog>
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <div class="dialog-head"><h2 id="preview-title">Design preview</h2><button data-close aria-label="Close preview" data-icon="close"></button></div>
+    <div class="preview-options">
+      <div class="segmented" role="group" aria-label="Preview background"><button data-preview-bg="light" aria-pressed="true">Light</button><button data-preview-bg="dark" aria-pressed="false">Dark</button></div>
+      <div class="segmented" role="group" aria-label="Preview style"><button data-preview-mode="flat" aria-pressed="true">Flat</button><button data-preview-mode="mockup" aria-pressed="false">Mockup</button></div>
+    </div>
+    <div class="preview-stage">
+      <figure><canvas id="preview-front" aria-label="Front of the card" role="img"></canvas><figcaption>Front</figcaption></figure>
+      <figure><canvas id="preview-back" aria-label="Back of the card" role="img"></canvas><figcaption>Back</figcaption></figure>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="confirm-title"></h2></div>
+      <div class="dialog-content"><p id="confirm-text"></p></div>
+      <div class="dialog-actions"><button value="cancel" autofocus class="quiet-button">Cancel</button><button value="confirm" id="confirm-button" class="primary-button">Continue</button></div>
+    </form>
+  </dialog>
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/favicon-forge/">Favicon Forge</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+</body>
+</html>
