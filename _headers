@@ -1,3 +1,27 @@
 /card/matt-livingston.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="matt-livingston.vcf"
+
+# Fictional portfolio demos: keep them out of search results
+/portfolio/alpine-hvac/*
+  X-Robots-Tag: noindex, follow
+/portfolio/backroom-beats/*
+  X-Robots-Tag: noindex, follow
+/portfolio/burger-shack/*
+  X-Robots-Tag: noindex, follow
+/portfolio/cornerstone-hvac/*
+  X-Robots-Tag: noindex, follow
+/portfolio/ember-oak/*
+  X-Robots-Tag: noindex, follow
+/portfolio/heritage-dental/*
+  X-Robots-Tag: noindex, follow
+/portfolio/hotwire-pizza/*
+  X-Robots-Tag: noindex, follow
+/portfolio/midnight-slice/*
+  X-Robots-Tag: noindex, follow
+/portfolio/mile-marker-coffee/*
+  X-Robots-Tag: noindex, follow
+/portfolio/northbeam/*
+  X-Robots-Tag: noindex, follow
+/portfolio/sterling-kane/*
+  X-Robots-Tag: noindex, follow
