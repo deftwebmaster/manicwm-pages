@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Contact Form Not Sending Email? How to Fix It | ManicWebmaster</title>
+  <meta name="description" content="Contact form messages not arriving? Work through the usual causes in order, from spam folders and wrong addresses to WordPress mail settings and SPF/DKIM.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/website-contact-form-not-sending-email/">
+  <meta property="og:title" content="Website Contact Form Not Sending Email? How to Fix It">
+  <meta property="og:description" content="A broken contact form fails silently. Here is how to find out why yours is not sending email, on WordPress, Wix, Squarespace, and custom sites.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/website-contact-form-not-sending-email/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/website-contact-form-not-sending-email/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Website Contact Form Not Sending Email? How to Fix It">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Contact Form Not Sending Email? How to Fix It">
+  <meta name="twitter:description" content="A broken contact form fails silently. Here is how to find out why yours is not sending email, on WordPress, Wix, Squarespace, and custom sites.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/website-contact-form-not-sending-email/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Website Contact Form Not Sending Email? How to Find and Fix the Problem", "description": "Contact form messages not arriving? Work through the usual causes in order, from spam folders and wrong addresses to WordPress mail settings and SPF/DKIM.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/website-contact-form-not-sending-email/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/website-contact-form-not-sending-email/", "keywords": "website contact form not sending email, contact form not sending email wordpress, contact form emails going to spam, wix contact form not sending email, squarespace form not sending email"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my website contact form not sending emails?", "acceptedAnswer": {"@type": "Answer", "text": "Most often the email is being sent but lands in spam or quarantine, goes to an outdated address, or is sent in a way email providers do not trust, such as unauthenticated WordPress mail or a \"From\" address that belongs to the visitor."}}, {"@type": "Question", "name": "Why are my contact form emails going to spam?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the email claims to be from the visitor's address, or because your domain is missing SPF, DKIM, or DMARC records. Send from an address on your own domain, put the visitor in Reply-To, and set up those DNS records."}}, {"@type": "Question", "name": "How do I fix a WordPress contact form that is not sending email?", "acceptedAnswer": {"@type": "Answer", "text": "Install an SMTP plugin such as WP Mail SMTP or FluentSMTP, connect it to your business email provider or a transactional email service, and send a test. Then set the form's From address to your own domain and add the visitor's email as Reply-To."}}, {"@type": "Question", "name": "How do I know if I have been missing form submissions?", "acceptedAnswer": {"@type": "Answer", "text": "Look for stored entries in your form plugin, in Flamingo if you use Contact Form 7, or in your Wix or Squarespace account. Search your spam folder and quarantine for older messages, and check your SMTP plugin's email log if you have one."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Contact form not sending email", "item": "https://manicwebmaster.com/articles/website-contact-form-not-sending-email/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Website fixes</p>
+        <h1>Website contact form not sending email? Here is how to find the problem.</h1>
+        <p class="dek">A broken contact form is the most expensive kind of broken. It fails silently, and the customers it loses never tell you. Here is how to track down the cause on WordPress, Wix, Squarespace, and custom sites.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>Usually the message is being sent but not delivered. It is sitting in spam or quarantine, going to an old address, or being sent in a way email providers do not trust. On WordPress, the usual fix is to send form email through a real mail account with an SMTP plugin, and to set the "From" address to one on your own domain.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#test">Find where it breaks</a></li>
+          <li><a href="#spam">Spam and quarantine</a></li>
+          <li><a href="#wrong-address">Wrong address</a></li>
+          <li><a href="#wordpress-mail">WordPress mail</a></li>
+          <li><a href="#from-address">The From address</a></li>
+          <li><a href="#dns">SPF, DKIM, DMARC</a></li>
+          <li><a href="#spam-protection">Spam protection</a></li>
+          <li><a href="#not-submitting">Form not submitting</a></li>
+          <li><a href="#hosted-builders">Wix, Squarespace, Shopify</a></li>
+          <li><a href="#prevent">Keep it working</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">You notice it when a customer says, "I filled out your form last week and never heard back."</p>
+          <p>That customer told you. Most do not. They assume you are busy or uninterested, and they call the next business on the list.</p>
+          <p>Contact forms are one of the things I fix most often, and the cause is almost always one of the problems below. Work through them in order. The early ones take minutes to check.</p>
+        </section>
+
+        <section id="test">
+          <h2>First: find out where it breaks</h2>
+          <p>Submit your own form, using an email address that is not on your business domain, like a personal Gmail address. Then watch what happens:</p>
+          <ul>
+            <li><strong>You see an error message.</strong> The form or the server is failing to send. Jump to <a href="#wordpress-mail">WordPress mail</a> and <a href="#spam-protection">spam protection</a>.</li>
+            <li><strong>You see a success message, but no email arrives.</strong> The form works. The email is being lost on the way. Start with <a href="#spam">spam</a> and work down.</li>
+            <li><strong>Nothing happens when you click Send.</strong> Something on the page is broken. Jump to <a href="#not-submitting">form not submitting</a>.</li>
+          </ul>
+          <p>Next, check whether the submission was saved anywhere. Many form plugins keep a list of entries in the WordPress dashboard, Contact Form 7 can store them with the free Flamingo plugin, and Wix keeps form submissions in your site dashboard. If the entry is saved but the email never arrived, the form is fine and the email is the problem. That is good news, because it also means you can go back and find the messages you missed.</p>
+        </section>
+
+        <section id="spam">
+          <h2>1. It is in spam, junk, or quarantine</h2>
+          <p>Check the spam or junk folder of the inbox that should receive the form. If your business email is on Microsoft 365, also check quarantine, which is separate from the junk folder and easy to miss. Check for inbox rules or filters that move or delete messages automatically, too.</p>
+          <p>If you find the messages there, mark them as not spam and add the sender to your contacts. That stops the bleeding, but it does not fix the cause. Form emails land in spam for a reason, usually the ones in sections 4 and 5 below, and they will drift back there until that is fixed.</p>
+        </section>
+
+        <section id="wrong-address">
+          <h2>2. It is going to the wrong address</h2>
+          <p>This one is embarrassingly common. The form is working perfectly and emailing someone else: the previous web designer, an employee who left, an old address with a typo, or a mailbox on your domain that was deleted when you changed email providers.</p>
+          <p>Find the notification settings for your form and read the address character by character:</p>
+          <ul>
+            <li><strong>Contact Form 7:</strong> the "To" field on the form's Mail tab.</li>
+            <li><strong>WPForms, Gravity Forms, and most other plugins:</strong> the form's Notifications settings.</li>
+            <li><strong>Wix and Squarespace:</strong> the form's own settings, covered in <a href="#hosted-builders">section 8</a>.</li>
+            <li><strong>Custom or coded forms:</strong> the form service's dashboard, or the recipient address in the code.</li>
+          </ul>
+        </section>
+
+        <section id="wordpress-mail">
+          <h2>3. WordPress is sending mail the unreliable way</h2>
+          <p>Out of the box, WordPress sends email through your web server using PHP's built-in mail function. Nothing logs in to a real email account first, so the message has no proof it is legitimate. Some hosts limit or block it, and Gmail and Outlook often send it straight to spam or reject it outright.</p>
+          <p>If Contact Form 7 shows "There was an error trying to send your message," this is usually why.</p>
+          <p>The fix is to send WordPress email through a real, authenticated mail service:</p>
+          <ul>
+            <li>Install an SMTP plugin such as WP Mail SMTP, FluentSMTP, or Post SMTP.</li>
+            <li>Connect it to your business email provider, such as Google Workspace or Microsoft 365, or to a transactional email service built for website email, such as Postmark, Brevo, or Amazon SES.</li>
+            <li>Send a test email from the plugin's settings page and confirm it lands in the inbox, not spam.</li>
+            <li>Turn on email logging if the plugin offers it, so next time you can see exactly what was sent and when.</li>
+          </ul>
+          <p>This single change fixes most WordPress contact forms I see.</p>
+        </section>
+
+        <section id="from-address">
+          <h2>4. The "From" address is the visitor's email</h2>
+          <p>Many forms are set up to send the notification "From" the visitor's email address, so that you can hit reply. It is convenient, and it is exactly what spammers do.</p>
+          <p>When your website sends an email claiming to be from someone@gmail.com, Gmail can see that your web server is not allowed to send Gmail mail. To the receiving inbox, it looks forged, so it gets junked or rejected.</p>
+          <p>The fix keeps replying just as easy:</p>
+          <ul>
+            <li>Set the <strong>From</strong> address to an address on your own domain, such as <code>website@yourbusiness.com</code>.</li>
+            <li>Put the visitor's email in the <strong>Reply-To</strong> field. In Contact Form 7, add <code>Reply-To: [your-email]</code> under Additional Headers on the Mail tab. Most other plugins have a Reply-To field in their notification settings.</li>
+          </ul>
+          <p>Now the email comes from you, passes the checks, and pressing reply still goes to the customer.</p>
+        </section>
+
+        <section id="dns">
+          <h2>5. Your domain is missing SPF, DKIM, or DMARC</h2>
+          <p>These are three short records in your domain's DNS settings. Together they tell the world which services are allowed to send email for your domain, and they let receiving inboxes verify the message was not tampered with.</p>
+          <ul>
+            <li><strong>SPF</strong> lists the services allowed to send email as your domain.</li>
+            <li><strong>DKIM</strong> adds a signature to each message that proves it really came from you.</li>
+            <li><strong>DMARC</strong> tells inboxes what to do with mail that fails those checks.</li>
+          </ul>
+          <p>Gmail and Yahoo have tightened their sender requirements, and mail from domains without proper authentication is much more likely to be filtered. If your website sends through a service like Postmark or Brevo, that service needs to be included in your records too.</p>
+          <p>A free online SPF or DMARC checker will show you what your domain has now. The most common mistake I find is two separate SPF records. A domain may only have one, and two makes SPF fail completely. Merge them into a single record.</p>
+        </section>
+
+        <section id="spam-protection">
+          <h2>6. Spam protection is blocking real people</h2>
+          <p>Anti-spam tools are necessary, but they can be too aggressive or simply misconfigured:</p>
+          <ul>
+            <li>reCAPTCHA or Turnstile keys set up for an old domain or a staging site, so the check fails for everyone.</li>
+            <li>A security plugin or firewall rule blocking form submissions it thinks look suspicious.</li>
+            <li>A hidden "honeypot" field that browser autofill fills in, which makes real visitors look like bots.</li>
+          </ul>
+          <p>Test the form on your phone using mobile data, not your office Wi-Fi. If it fails there and works for you at your desk, protection settings are a strong suspect.</p>
+        </section>
+
+        <section id="not-submitting">
+          <h2>7. The form does not actually submit</h2>
+          <p>If nothing happens when you press Send, or the button spins forever, the problem is on the page itself:</p>
+          <ul>
+            <li>A caching or "optimization" plugin has combined or delayed the scripts the form needs.</li>
+            <li>Another plugin is throwing a JavaScript error that stops everything after it.</li>
+            <li>The form plugin is out of date after a WordPress or PHP update.</li>
+            <li>A third-party form service has hit its monthly limit on a free plan, or the account has expired.</li>
+          </ul>
+          <p>Try the form in a private browser window, then temporarily turn off caching and optimization plugins and test again. If you are comfortable with it, your browser's developer console will usually show the error in red.</p>
+        </section>
+
+        <section id="hosted-builders">
+          <h2>8. Wix, Squarespace, and Shopify forms</h2>
+          <p>Website builders send form notifications from their own servers, so there are no mail settings or DNS records for you to fix on that side. Most problems come down to where the notifications go and whether they reach the inbox.</p>
+          <ul>
+            <li><strong>Wix:</strong> check the form's settings and notifications, and look in your dashboard's form submissions. If the submissions are there, the form works and the problem is delivery.</li>
+            <li><strong>Squarespace:</strong> open the form block, check its storage settings, and confirm the email address it sends to. Squarespace forms can also be connected to other storage, such as Google Drive, which makes a useful backup.</li>
+            <li><strong>Shopify:</strong> the built-in contact form sends to the store's contact email in your admin settings, so start there.</li>
+          </ul>
+          <p>On every platform, check spam and add the platform's sending address to your contacts so future notifications are trusted.</p>
+        </section>
+
+        <section class="closing" id="prevent">
+          <h2>How to keep it from happening again</h2>
+          <p>Contact forms break quietly, usually after something else changes: a new email provider, a domain move, a redesign, a plugin update. A few habits catch it early:</p>
+          <div class="soft-card">
+            <b>Contact form checklist</b>
+            <ul>
+              <li>Submit your own form once a month, from a personal email address.</li>
+              <li>Test it again after any change to your website, domain, or email provider.</li>
+              <li>Keep submissions stored somewhere besides email.</li>
+              <li>Send from an address on your own domain, with the visitor in Reply-To.</li>
+              <li>Make sure SPF, DKIM, and DMARC are set up for your domain.</li>
+              <li>Show your phone number or email near the form as a backup.</li>
+            </ul>
+          </div>
+          <p class="mw-related">Still getting forms but not customers? Read <a href="/articles/dfw-business-website-not-bringing-customers/">5 reasons your website isn't bringing you customers</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Want me to just fix it?</h2>
+          <p>Most contact form fixes fall in my $200 to $300 range. Text me your website address and what happens when you submit the form, and I will tell you what is wrong before any paid work starts.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="My website contact form is not sending email. Can you take a look?">Text Matt the URL</a>
+            <a class="button" href="/fix/">See website fixes</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>Why is my website contact form not sending emails?</h3>
+            <p>Most often the email is being sent but lands in spam or quarantine, goes to an outdated address, or is sent in a way email providers do not trust, such as unauthenticated WordPress mail or a "From" address that belongs to the visitor.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why are my contact form emails going to spam?</h3>
+            <p>Usually because the email claims to be from the visitor's address, or because your domain is missing SPF, DKIM, or DMARC records. Send from an address on your own domain, put the visitor in Reply-To, and set up those DNS records.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I fix a WordPress contact form that is not sending email?</h3>
+            <p>Install an SMTP plugin such as WP Mail SMTP or FluentSMTP, connect it to your business email provider or a transactional email service, and send a test. Then set the form's From address to your own domain and add the visitor's email as Reply-To.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I know if I have been missing form submissions?</h3>
+            <p>Look for stored entries in your form plugin, in Flamingo if you use Contact Form 7, or in your Wix or Squarespace account. Search your spam folder and quarantine for older messages, and check your SMTP plugin's email log if you have one.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

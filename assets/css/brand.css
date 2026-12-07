@@ -90,6 +90,17 @@ body.mw-articles {
 .mw-articles .button { border-radius: 0; }
 .mw-articles .button:not(.primary) { background: transparent; border: 1px solid rgba(243, 239, 232, .35); color: var(--mw-ink); font-family: var(--mw-sans); }
 .mw-articles .button:not(.primary):hover { border-color: var(--mw-cyan); color: var(--mw-cyan); }
+/* CTA boxes were built for the light theme, where --paper meant light text on a dark box.
+   Under the dark theme --paper is the background colour, so set their text explicitly. */
+.mw-articles .cta-strip h2,
+.mw-articles .cta h2 { color: var(--mw-ink); }
+.mw-articles .cta-strip p,
+.mw-articles .cta p { color: var(--mw-muted); }
+/* Article body: the template's reset removes paragraph margins and its spacing rule only reaches
+   the article's direct children, so space blocks inside each section too. The min-width lets wide
+   content (tables) scroll inside its own box instead of stretching the column on phones. */
+.mw-articles .article-layout > article { min-width: 0; }
+.mw-articles article section > :is(p, ul, ol, .soft-card, .table-scroll) + :is(p, ul, ol, .soft-card, .table-scroll) { margin-top: 16px; }
 .mw-articles .intro-line,
 .mw-articles .site-top { background: transparent; }
 .mw-articles .answer,

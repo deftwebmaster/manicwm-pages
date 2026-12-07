@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Is My Website Not Showing Up on Google? | ManicWebmaster</title>
+  <meta name="description" content="Find out why your website is not showing up on Google and how to fix it: a two-minute test, how long new sites take, settings that hide sites, and local search.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/website-not-showing-up-on-google/">
+  <meta property="og:title" content="Why Is My Website Not Showing Up on Google?">
+  <meta property="og:description" content="A two-minute test tells you which of two very different problems you have. Here is how to fix each one.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/website-not-showing-up-on-google/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/website-not-showing-up-on-google/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Why Is My Website Not Showing Up on Google?">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Is My Website Not Showing Up on Google?">
+  <meta name="twitter:description" content="A two-minute test tells you which of two very different problems you have. Here is how to fix each one.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/website-not-showing-up-on-google/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Is My Website Not Showing Up on Google? (And How to Fix It)", "description": "Find out why your website is not showing up on Google and how to fix it: a two-minute test, how long new sites take, settings that hide sites, and local search.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/website-not-showing-up-on-google/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/website-not-showing-up-on-google/", "keywords": "why is my website not showing up on google, new website not showing up on google, how long does it take for a website to show up on google, how to get my business website on google, wix website not showing up on google, squarespace website not showing up on google"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my website not showing up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Either Google has not indexed it yet, because it is new, a setting or robots.txt is blocking it, or Google decided not to index its pages, or it is indexed but does not rank for the search you tried. Searching site:yourdomain.com tells you which."}}, {"@type": "Question", "name": "How long does it take for a new website to show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few days to a few weeks, and Google does not guarantee a timeline. Verifying the site in Google Search Console, submitting a sitemap, and requesting indexing for your homepage helps."}}, {"@type": "Question", "name": "How do I get my business website on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Make sure nothing is blocking search engines, verify the site in Google Search Console, submit your sitemap, and link to it from your Google Business Profile and social profiles. Appearing in regular search results is free. You do not have to pay Google to be listed."}}, {"@type": "Question", "name": "Why is my Wix or Squarespace website not showing up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Check that the site is published and public, not private or password-protected, that search engine indexing is allowed in its SEO settings, and that pages are not hidden from search. Then connect Google Search Console, submit the sitemap, and give it a few weeks."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Website not showing up on Google", "item": "https://manicwebmaster.com/articles/website-not-showing-up-on-google/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Search visibility</p>
+        <h1>Why is my website not showing up on Google?</h1>
+        <p class="dek">A two-minute test tells you which of two very different problems you have. Then here is how to fix each one, whether your site runs on WordPress, Wix, Squarespace, or anything else.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>Either Google has not indexed your site yet, because it is new, a setting is blocking it, or Google cannot reach it, or it is indexed but does not rank for what you searched. Search <code>site:yourdomain.com</code> to find out which. New sites usually take a few days to a few weeks to appear, and submitting a sitemap in Google Search Console helps.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#test">The two-minute test</a></li>
+          <li><a href="#too-new">The site is new</a></li>
+          <li><a href="#blocked-setting">A setting is blocking it</a></li>
+          <li><a href="#robots">robots.txt</a></li>
+          <li><a href="#cant-index">Google cannot index it</a></li>
+          <li><a href="#not-ranking">Indexed, not ranking</a></li>
+          <li><a href="#business-name">Your own name</a></li>
+          <li><a href="#local">Local and the map</a></li>
+          <li><a href="#hacked">Penalties and hacks</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">You launched the site, typed your business into Google, and found everyone but yourself.</p>
+          <p>It is one of the most common panicked messages I get, and the good news is that it usually has a specific, fixable cause. The trick is working out which problem you have, because "Google cannot see my site" and "Google sees my site but ranks other people above it" need completely different fixes.</p>
+        </section>
+
+        <section id="test">
+          <h2>The two-minute test</h2>
+          <p>Go to Google and search for your domain with <code>site:</code> in front of it, with no space, like this: <code>site:yourbusiness.com</code></p>
+          <ul>
+            <li><strong>No results:</strong> Google has not indexed your site. Work through sections 1 to 4.</li>
+            <li><strong>Your pages appear:</strong> Google has indexed your site, but it does not rank for the search you tried. Skip to sections 5 to 7.</li>
+          </ul>
+          <p>The <code>site:</code> search is a rough check, not a complete list. For the real picture, set up <a href="https://search.google.com/search-console/about" rel="noopener">Google Search Console</a>. It is free, and it shows exactly which pages Google has indexed, which it has not, and why.</p>
+        </section>
+
+        <section id="too-new">
+          <h2>1. The site is new</h2>
+          <p>Google has to discover a website before it can show it, and that is not instant. A brand-new site usually takes anywhere from a few days to a few weeks to appear, and Google does not guarantee a timeline.</p>
+          <p>You can speed it up:</p>
+          <ul>
+            <li>Verify your site in Google Search Console.</li>
+            <li>Submit your sitemap there. WordPress creates one automatically at <code>/wp-sitemap.xml</code> unless an SEO plugin replaces it, and Wix and Squarespace generate one at <code>/sitemap.xml</code>.</li>
+            <li>Use the URL Inspection tool on your homepage and click "Request indexing."</li>
+            <li>Link to your website from places Google already visits: your Google Business Profile, social media profiles, and business directories.</li>
+          </ul>
+        </section>
+
+        <section id="blocked-setting">
+          <h2>2. A setting is telling Google to stay away</h2>
+          <p>This is the cause I find most often on new sites. A setting that hides the site while it is being built never got switched off at launch.</p>
+          <ul>
+            <li><strong>WordPress:</strong> go to Settings, then Reading, and make sure "Discourage search engines from indexing this site" is unchecked. SEO plugins can also mark individual pages as noindex.</li>
+            <li><strong>Squarespace:</strong> check that the site is public, not private or password-protected, and that individual pages are not set to be hidden from search results.</li>
+            <li><strong>Wix:</strong> in your SEO settings, make sure search engines are allowed to index your site.</li>
+            <li><strong>Any platform:</strong> "coming soon" or maintenance mode pages, and password protection, keep Google out completely.</li>
+          </ul>
+          <p>To check a page directly, run it through URL Inspection in Search Console. If it says the page is excluded by a "noindex" tag, you have found your problem.</p>
+        </section>
+
+        <section id="robots">
+          <h2>3. robots.txt is blocking it</h2>
+          <p>Visit <code>yourdomain.com/robots.txt</code> in your browser. If you see <code>Disallow: /</code> under <code>User-agent: *</code>, your site is telling every search engine not to crawl any of it.</p>
+          <p>That line usually comes from a staging or development copy of the site that was launched as-is. Remove it or replace it with rules that only block what you actually want hidden.</p>
+        </section>
+
+        <section id="cant-index">
+          <h2>4. Google can reach it but will not index it</h2>
+          <p>Search Console's Pages report lists every page Google knows about but has not indexed, with a reason. The ones small business sites hit most:</p>
+          <ul>
+            <li><strong>Page with redirect:</strong> usually fine. Google is indexing the page it redirects to instead.</li>
+            <li><strong>Alternate page with proper canonical tag:</strong> also usually fine, unless the canonical points to an old domain or a staging site, which is a common leftover from a migration.</li>
+            <li><strong>Discovered, currently not indexed:</strong> Google knows the page exists but has not crawled it yet. Common on new sites. Give it time and make sure the page is linked from your menu or other pages.</li>
+            <li><strong>Crawled, currently not indexed:</strong> Google looked and decided the page was not worth including yet. This usually means thin or near-duplicate content, such as ten city pages with the same paragraph and a different town name swapped in.</li>
+          </ul>
+          <p>Changed your domain recently? Every old address needs a permanent (301) redirect to its new home, or you start over from zero.</p>
+        </section>
+
+        <section id="not-ranking">
+          <h2>5. It is indexed, but it does not rank for what you searched</h2>
+          <p>Being indexed and ranking are different things. Indexed means Google has your page on file. Ranking means it beats the other pages competing for the same search.</p>
+          <p>If you searched "roofer Fort Worth" and did not find yourself, the question is whether your site gives Google a clear reason to show you for that search:</p>
+          <ul>
+            <li>Does a page clearly say what you do and where, in the page title, the main heading, and the text?</li>
+            <li>Does each main service have its own page, rather than one long list?</li>
+            <li>Is there enough useful content to compete with the businesses that do show up?</li>
+            <li>Do other sites mention or link to you: directories, local organizations, suppliers, local news?</li>
+          </ul>
+          <p>Searching yourself again and again is also a poor test, because Google adjusts results for your location and history. The Performance report in Search Console shows which searches you actually appear for, and in what position.</p>
+        </section>
+
+        <section id="business-name">
+          <h2>6. You cannot find it even when you search your business name</h2>
+          <p>If your site is indexed but a search for your exact business name shows everyone else, the name is probably generic, shared with other businesses, or the domain is too new for Google to connect it to the name yet.</p>
+          <p>Put your full business name in your homepage title and main heading, use the same name everywhere you are listed online, and link your Google Business Profile and social profiles to your website. Those consistent signals help Google connect the name to your site.</p>
+        </section>
+
+        <section id="local">
+          <h2>7. For local searches, the map matters more than the website</h2>
+          <p>For searches like "plumber near me" or "bakery in Plano," Google shows a map with three business listings above the regular results. Those listings come from Google Business Profile, not directly from your website.</p>
+          <p>If you serve local customers, a complete and verified profile is often the fastest win available:</p>
+          <ul>
+            <li>Claim and verify your profile at Google Business Profile.</li>
+            <li>Choose the most accurate primary category. This matters more than most people realize.</li>
+            <li>Set your service area or address, hours, and phone number, and link to your website.</li>
+            <li>Keep your business name, address, and phone number identical everywhere they appear online.</li>
+            <li>Ask happy customers for reviews, and reply to them.</li>
+          </ul>
+          <p>In crowded categories across Dallas–Fort Worth, this is usually where I start with a local business, before touching the website at all.</p>
+        </section>
+
+        <section id="hacked">
+          <h2>8. Rarely: a penalty or a hacked site</h2>
+          <p>Occasionally a site disappears because Google has taken manual action against it, or because it has been hacked and filled with spam pages. Search Console's Security &amp; Manual Actions section will tell you if either has happened. A <code>site:</code> search full of pages you did not create, often in another language or selling pills, is another warning sign. Both are rare, but both need fixing right away.</p>
+        </section>
+
+        <section class="closing" id="checklist">
+          <h2>Getting found starts with being findable</h2>
+          <p>Most "my website is not on Google" problems are not mysterious. A setting was left on, a sitemap was never submitted, or the site simply does not say clearly enough what the business does and where.</p>
+          <div class="soft-card">
+            <b>Your checklist</b>
+            <ul>
+              <li>Search <code>site:yourdomain.com</code> to see if you are indexed.</li>
+              <li>Verify the site in Google Search Console and submit your sitemap.</li>
+              <li>Turn off any "discourage search engines," private, or coming-soon settings.</li>
+              <li>Check <code>yourdomain.com/robots.txt</code> for <code>Disallow: /</code>.</li>
+              <li>Read the Pages report for pages that are not indexed, and why.</li>
+              <li>Make each service page say what you do and where you do it.</li>
+              <li>Claim and complete your Google Business Profile.</li>
+            </ul>
+          </div>
+          <p class="mw-related">Showing up but still not getting calls? Read <a href="/articles/dfw-business-website-not-bringing-customers/">5 reasons your website isn't bringing you customers</a>. Forms arriving empty or not at all? See <a href="/articles/website-contact-form-not-sending-email/">how to fix a contact form that isn't sending email</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Want me to check it for you?</h2>
+          <p>Text me your website address. I will tell you which of these problems you have and what it takes to fix it. Most fixes like these fall in my $200 to $300 range.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="My website is not showing up on Google. Can you take a look?">Text Matt the URL</a>
+            <a class="button" href="/fix/">See website fixes</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>Why is my website not showing up on Google?</h3>
+            <p>Either Google has not indexed it yet, because it is new, a setting or robots.txt is blocking it, or Google decided not to index its pages, or it is indexed but does not rank for the search you tried. Searching site:yourdomain.com tells you which.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How long does it take for a new website to show up on Google?</h3>
+            <p>Usually a few days to a few weeks, and Google does not guarantee a timeline. Verifying the site in Google Search Console, submitting a sitemap, and requesting indexing for your homepage helps.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I get my business website on Google?</h3>
+            <p>Make sure nothing is blocking search engines, verify the site in Google Search Console, submit your sitemap, and link to it from your Google Business Profile and social profiles. Appearing in regular search results is free. You do not have to pay Google to be listed.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is my Wix or Squarespace website not showing up on Google?</h3>
+            <p>Check that the site is published and public, not private or password-protected, that search engine indexing is allowed in its SEO settings, and that pages are not hidden from search. Then connect Google Search Console, submit the sitemap, and give it a few weeks.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

@@ -2,6 +2,12 @@
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="matt-livingston.vcf"
 
+# Free ebook PDF: cache for a day (the filename is not versioned, so updates
+# reach readers within 24 hours) and send search traffic to the landing page
+/make-the-damn-page/make-the-damn-page.pdf
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
+
 # Fictional portfolio demos: keep them out of search results
 /portfolio/alpine-hvac/*
   X-Robots-Tag: noindex, follow
