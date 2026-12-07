@@ -530,6 +530,47 @@
     /* =========================================
        RESPONSIVE
     ========================================= */
+    /* More tools strip (links out to deadrock.dev) */
+    .more-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 22px 26px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .more-tools:hover, .more-tools:focus-visible {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(0, 229, 255, 0.06);
+    }
+    .more-tools-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .more-tools-title b { color: var(--cyan); font-weight: inherit; }
+    .more-tools-sub {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .more-tools-arrow {
+      flex: none;
+      color: var(--cyan);
+      font-size: 1.4rem;
+      transition: transform 0.25s;
+    }
+    .more-tools:hover .more-tools-arrow { transform: translate(2px, -2px); }
+
     @media (max-width: 580px) {
       .tools-grid {
         grid-template-columns: 1fr;
@@ -765,6 +806,14 @@
         </div>
 
       </div><!-- /tools-grid -->
+
+      <a class="more-tools" href="https://deadrock.dev/instruments/" target="_blank" rel="noopener noreferrer" aria-label="More tools at deadrock.dev (opens in a new tab)">
+        <span>
+          <span class="more-tools-title">More tools at <b>deadrock.dev</b></span>
+          <span class="more-tools-sub">Dozens of free developer utilities, plus browser games and PHP scripts for fellow webmasters.</span>
+        </span>
+        <span class="more-tools-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
