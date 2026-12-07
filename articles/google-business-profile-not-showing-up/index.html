@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Business Profile Not Showing Up? How to Fix It | ManicWebmaster</title>
+  <meta name="description" content="Why your Google Business Profile is not showing up in search or on Google Maps, and how to fix it: verification, suspensions, distance, categories, and reviews.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/google-business-profile-not-showing-up/">
+  <meta property="og:title" content="Google Business Profile Not Showing Up? How to Fix It">
+  <meta property="og:description" content="Not verified, suspended, or just not ranking? Here is how to tell which, and what to do about each one.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/google-business-profile-not-showing-up/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/google-business-profile-not-showing-up/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Google Business Profile Not Showing Up? How to Fix It">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Business Profile Not Showing Up? How to Fix It">
+  <meta name="twitter:description" content="Not verified, suspended, or just not ranking? Here is how to tell which, and what to do about each one.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/google-business-profile-not-showing-up/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Google Business Profile Not Showing Up? Here Is Why, and How to Fix It", "description": "Why your Google Business Profile is not showing up in search or on Google Maps, and how to fix it: verification, suspensions, distance, categories, and reviews.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/google-business-profile-not-showing-up/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/google-business-profile-not-showing-up/", "keywords": "google business profile not showing up in search, why is my business not showing up on google maps, business not showing up on google maps after verification, google business profile suspended, local seo dallas"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my Google Business Profile not showing up in search?", "acceptedAnswer": {"@type": "Answer", "text": "Either it is not live, because it is unverified, suspended, or under review after an edit, or it is live but not ranking for that search. Search your exact business name on Google Maps to tell which."}}, {"@type": "Question", "name": "Why is my business not showing up on Google Maps after verification?", "acceptedAnswer": {"@type": "Answer", "text": "It can take several days after verification to appear. If it shows up for your business name but not for searches like \"plumber near me,\" it is a ranking issue: distance, category, reviews, and your website all play a part."}}, {"@type": "Question", "name": "Why did my business disappear from Google Maps?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes are a suspension, recent edits under review, a duplicate listing being merged, or a drop in ranking. Check your profile's status while signed in, and look for any notice from Google."}}, {"@type": "Question", "name": "Can my business show up in cities where I do not have an address?", "acceptedAnswer": {"@type": "Answer", "text": "You can list service areas, but Google's map results lean heavily on how close your business is to the searcher. To reach farther-away customers, rely more on your website, with helpful pages about the areas you serve."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Google Business Profile not showing up", "item": "https://manicwebmaster.com/articles/google-business-profile-not-showing-up/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Local search</p>
+        <h1>Google Business Profile not showing up? Here is why, and how to fix it.</h1>
+        <p class="dek">For local businesses, the map listing often brings in more calls than the website does. If yours is missing, here is how to work out whether it is unverified, suspended, or simply not ranking, and what to do about each.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>Usually your profile is not verified yet, is suspended or under review, or it is live but not ranking for the search you tried. Google ranks local results on relevance, distance, and prominence, so a working profile can still be missing for a search from across town. Search your exact business name on Google Maps first. If it appears, the profile works, and the job is improving how it ranks.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#test">Is it live at all?</a></li>
+          <li><a href="#verification">Not verified</a></li>
+          <li><a href="#suspended">Suspended</a></li>
+          <li><a href="#under-review">Edits under review</a></li>
+          <li><a href="#distance">Distance</a></li>
+          <li><a href="#relevance">Category and relevance</a></li>
+          <li><a href="#prominence">Reviews and prominence</a></li>
+          <li><a href="#duplicates">Duplicates</a></li>
+          <li><a href="#website">Your website</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">When someone searches "roofer near me" or "nail salon in Arlington," Google shows a map with three businesses before anything else. That spot is worth more to most local businesses than any website ranking.</p>
+          <p>So when your listing is missing, it matters. The fix depends on which of two very different problems you have: Google is not showing your profile to anyone, or it is showing it, just not for the searches you care about.</p>
+        </section>
+
+        <section id="test">
+          <h2>First: is your profile live at all?</h2>
+          <ul>
+            <li><strong>Search your exact business name on Google Maps.</strong> If your listing comes up, it is live and public. Skip to <a href="#distance">section 4</a>, because your problem is ranking, not visibility.</li>
+            <li><strong>If it does not come up,</strong> sign in to the Google account that manages the profile and search your business name. Google shows a management panel for your profile, along with its status.</li>
+            <li><strong>Read the status.</strong> Verified, pending verification, needs verification, and suspended each point to a different fix below.</li>
+          </ul>
+        </section>
+
+        <section id="verification">
+          <h2>1. It is not verified yet</h2>
+          <p>Google needs to confirm your business is real and at the location you claim before it shows your profile normally. Depending on your business, Google may ask you to verify by recording a short video, by phone or text, by email, or by postcard. You do not get to choose the method; Google offers what it offers.</p>
+          <ul>
+            <li><strong>Finish the verification it is asking for.</strong> For video verification, show your signage, your equipment or work vehicle, and proof that you manage the business, in one continuous recording.</li>
+            <li><strong>Expect a wait.</strong> Reviews after verification can take several days, occasionally longer.</li>
+            <li><strong>Do not create a second profile</strong> while the first is pending. Duplicates cause their own problems.</li>
+          </ul>
+        </section>
+
+        <section id="suspended">
+          <h2>2. It has been suspended</h2>
+          <p>Google suspends profiles it thinks break its guidelines, and it is often triggered by well-meaning mistakes:</p>
+          <ul>
+            <li><strong>Keywords stuffed into the business name,</strong> like "Smith Plumbing | Best Dallas Plumber 24/7." Use your real business name only.</li>
+            <li><strong>An address you do not really operate from,</strong> such as a virtual office, a mailbox service, or a P.O. box.</li>
+            <li><strong>A service-area business showing a home address.</strong> If customers do not come to you, hide the address and set your service areas instead.</li>
+            <li><strong>Duplicate profiles</strong> for the same business at the same location.</li>
+            <li><strong>Review problems,</strong> such as fake reviews or rewards for reviews.</li>
+          </ul>
+          <p>Fix the cause first, then file an appeal through Google's Business Profile appeals tool, with evidence like photos of your signage and a business license. Appealing without fixing the problem rarely works.</p>
+        </section>
+
+        <section id="under-review">
+          <h2>3. Recent edits are under review</h2>
+          <p>Changing your business name, address, or main category can send your profile back for review, and it may drop out of results or show the old information while that happens. Make big changes once, all together, and then leave the profile alone for a while rather than adjusting it every few days.</p>
+        </section>
+
+        <section id="distance">
+          <h2>4. It is live, but not near enough to the searcher</h2>
+          <p>Distance is one of the three things Google says it uses to rank local results. When someone searches "plumber," Google strongly favors businesses close to where that person is standing.</p>
+          <p>That has two consequences. First, searching from your own office is a poor test: you see results for your neighborhood, not your customer's. Second, in a metro as spread out as Dallas–Fort Worth, a business in Frisco will rarely appear in the map results for someone searching in Mansfield, however good the profile is.</p>
+          <p>Setting service areas tells customers where you work, but your business location still weighs heavily in ranking. To appear in places far from your address, your website needs to carry more of the load, with useful pages about the areas you serve.</p>
+        </section>
+
+        <section id="relevance">
+          <h2>5. Your category and details do not match the search</h2>
+          <p>Relevance is how well your profile matches what someone searched for. The biggest single relevance setting is your <strong>primary category</strong>.</p>
+          <ul>
+            <li>Choose the category that describes your business as a whole, as specifically as possible. "Emergency veterinarian" beats "Veterinarian" if that is what you are.</li>
+            <li>Add secondary categories only for things you genuinely do.</li>
+            <li>Fill in your services, products, hours, and business description in plain language.</li>
+            <li>Add real photos of your work, your team, and your location or vehicles.</li>
+          </ul>
+        </section>
+
+        <section id="prominence">
+          <h2>6. Competitors look more established</h2>
+          <p>Prominence is how well known Google thinks you are. Reviews are a big part of it: how many you have, how recent they are, and your average rating. Mentions and links from other websites, and your own website's strength, count too.</p>
+          <p>If your profile is correct and verified but you are outranked, reviews are usually the most practical place to start. Here is <a href="/articles/how-to-get-more-google-reviews/">how to get more Google reviews without breaking the rules</a>.</p>
+        </section>
+
+        <section id="duplicates">
+          <h2>7. Duplicate or conflicting listings</h2>
+          <p>Old profiles at a previous address, a second listing someone created years ago, or different phone numbers across the web all confuse Google about which information is right.</p>
+          <ul>
+            <li>Search Maps for your business name, phone number, and old addresses to find duplicates, then report them so Google can merge or remove them.</li>
+            <li>Make your business name, address, and phone number identical everywhere: your website, directories, social profiles, and industry sites.</li>
+          </ul>
+        </section>
+
+        <section class="closing" id="website">
+          <h2>8. Your website is not backing it up</h2>
+          <p>Your profile links to your website, and Google reads both. A site that never mentions your city, your services, or the same phone number as your profile weakens the case for showing you.</p>
+          <div class="soft-card">
+            <b>Google Business Profile checklist</b>
+            <ul>
+              <li>The profile is verified and shows no suspension notice.</li>
+              <li>The business name is your real name, with no added keywords.</li>
+              <li>The primary category matches what you mainly do.</li>
+              <li>Service-area businesses hide the address and list service areas.</li>
+              <li>Hours, phone, services, and description are complete and current.</li>
+              <li>There are no duplicate listings.</li>
+              <li>Name, address, and phone match your website exactly.</li>
+              <li>You are getting new reviews every month, and replying to them.</li>
+            </ul>
+          </div>
+          <p class="mw-related">If your website is not showing up either, start with <a href="/articles/website-not-showing-up-on-google/">why your website is not showing up on Google</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Want me to look at your listing?</h2>
+          <p>Text me your business name and the searches you want to show up for. I will check your profile and website together and tell you what is holding them back.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="My Google Business Profile is not showing up. Can you take a look?">Text Matt</a>
+            <a class="button" href="/fix/">See website fixes</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>Why is my Google Business Profile not showing up in search?</h3>
+            <p>Either it is not live, because it is unverified, suspended, or under review after an edit, or it is live but not ranking for that search. Search your exact business name on Google Maps to tell which.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is my business not showing up on Google Maps after verification?</h3>
+            <p>It can take several days after verification to appear. If it shows up for your business name but not for searches like "plumber near me," it is a ranking issue: distance, category, reviews, and your website all play a part.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why did my business disappear from Google Maps?</h3>
+            <p>Common causes are a suspension, recent edits under review, a duplicate listing being merged, or a drop in ranking. Check your profile's status while signed in, and look for any notice from Google.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can my business show up in cities where I do not have an address?</h3>
+            <p>You can list service areas, but Google's map results lean heavily on how close your business is to the searcher. To reach farther-away customers, rely more on your website, with helpful pages about the areas you serve.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
