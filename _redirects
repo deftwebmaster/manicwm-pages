@@ -1,4 +1,8 @@
-/tools/qr-generator /tools/qr-code-generator/ 301
-/tools/qr-generator/ /tools/qr-code-generator/ 301
+/tools/qr-generator https://deadrock.dev/instruments/qr-code-generator/ 301
+/tools/qr-generator/ https://deadrock.dev/instruments/qr-code-generator/ 301
+/tools/qr-code-generator https://deadrock.dev/instruments/qr-code-generator/ 301
+/tools/qr-code-generator/* https://deadrock.dev/instruments/qr-code-generator/ 301
+/tools/favicon-forge https://deadrock.dev/instruments/favicon-generator/ 301
+/tools/favicon-forge/* https://deadrock.dev/instruments/favicon-generator/ 301
 /portfolio/voidhaze https://deadrock.dev/ 301
 /portfolio/voidhaze/ https://deadrock.dev/ 301

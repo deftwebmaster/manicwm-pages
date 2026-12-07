@@ -1,0 +1,112 @@
+/* ManicWebmaster brand layer.
+   Load it last on pages built from older templates (design, fix, tools, articles) so they match the
+   homepage system: Inter Tight, off-white primary buttons that turn cyan on hover, square corners,
+   cyan uppercase eyebrows. The immersive pages (Veyra, Digital Relics, Parallel Worlds, World-Building)
+   and the tool apps keep their own look on purpose. */
+:root {
+  --mw-bg: #101114;
+  --mw-panel: #18191d;
+  --mw-ink: #f3efe8;
+  --mw-muted: #b6b5b8;
+  --mw-cyan: #7bdee7;
+  --mw-violet: #bf8af0;
+  --mw-line: #414247;
+  --mw-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --mw-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+/* Shared primary button */
+.mw-button,
+.design-page .button,
+.fix-page .button,
+.mw-articles .button.primary {
+  border-radius: 0;
+  background: var(--mw-ink);
+  color: var(--mw-bg);
+  font-family: var(--mw-sans);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mw-button:hover,
+.design-page .button:hover,
+.fix-page .button:hover,
+.mw-articles .button.primary:hover { background: var(--mw-cyan); color: var(--mw-bg); }
+.design-page .light .button,
+.fix-page .light .button { background: var(--mw-bg); color: var(--mw-ink); }
+.design-page .light .button:hover,
+.fix-page .light .button:hover { background: #2b59ff; color: #fff; }
+
+/* Design and fix pages: same cyan and eyebrow as the rest of the site */
+body.design-page,
+body.fix-page { --cyan: #7bdee7; }
+.design-page .eyebrow,
+.fix-page .eyebrow {
+  font: 600 12px/1.5 var(--mw-sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.design-page .eyebrow .dot,
+.fix-page .eyebrow .dot { display: none; }
+
+/* Tools directory: house typefaces and colours */
+body.mw-tools {
+  --font-display: var(--mw-sans);
+  --font-body: var(--mw-sans);
+  --font-mono: var(--mw-sans);
+  --cyan: var(--mw-cyan);
+  --violet: var(--mw-violet);
+  --bg: var(--mw-bg);
+  background-color: var(--mw-bg);
+}
+.mw-tools .hero h1 { letter-spacing: -.045em; font-weight: 750; }
+.mw-tools .card-name { letter-spacing: -.03em; }
+.mw-tools .card-btn { border-radius: 0; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.mw-tools .card-badge,
+.mw-tools .cta-eyebrow { letter-spacing: .14em; font-weight: 650; }
+
+/* Articles: the dark house theme instead of the old light reading theme */
+html:has(body.mw-articles) { background: var(--mw-bg); }
+body.mw-articles {
+  --ink: var(--mw-ink);
+  --soft-ink: #c9c8cb;
+  --quiet: var(--mw-muted);
+  --paper: var(--mw-bg);
+  --paper-deep: var(--mw-panel);
+  --white: var(--mw-panel);
+  --line: rgba(243, 239, 232, .12);
+  --line-strong: rgba(243, 239, 232, .22);
+  --cyan: var(--mw-cyan);
+  background: var(--mw-bg);
+  color: var(--mw-ink);
+  font-family: var(--mw-sans);
+}
+.mw-articles h1,
+.mw-articles h2,
+.mw-articles h3 { font-family: var(--mw-sans); letter-spacing: -.035em; }
+.mw-articles h1 em,
+.mw-articles h2 em { font-family: var(--mw-serif); font-weight: 400; color: var(--mw-violet); }
+.mw-articles .eyebrow { color: var(--mw-cyan); font-family: var(--mw-sans); font-weight: 600; letter-spacing: .14em; }
+.mw-articles .button { border-radius: 0; }
+.mw-articles .button:not(.primary) { background: transparent; border: 1px solid rgba(243, 239, 232, .35); color: var(--mw-ink); font-family: var(--mw-sans); }
+.mw-articles .button:not(.primary):hover { border-color: var(--mw-cyan); color: var(--mw-cyan); }
+.mw-articles .intro-line,
+.mw-articles .site-top { background: transparent; }
+.mw-articles .answer,
+.mw-articles .soft-card { background: var(--mw-panel); border-color: var(--line); }
+.mw-articles h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; font-weight: 750; }
+.mw-articles .article-title,
+.mw-articles [class*="title"] { font-family: var(--mw-sans); letter-spacing: -.03em; }
+
+/* Comfortable tap targets for small inline links on phones */
+@media (max-width: 600px) {
+  .section-heading .text-link,
+  .service-note a,
+  .footer-base a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* Price anchors and related-reading links on service pages */
+.mw-price { margin: 18px 0 0; max-width: 52ch; color: var(--mw-muted); font-size: 15px; line-height: 1.5; }
+.mw-price b { color: var(--mw-cyan); font-size: 18px; font-weight: 650; letter-spacing: -.02em; margin-right: 4px; }
+.mw-related { color: var(--mw-muted); font-size: 15px; }
+.mw-related a { color: var(--mw-cyan); text-decoration: underline; text-underline-offset: 4px; }
