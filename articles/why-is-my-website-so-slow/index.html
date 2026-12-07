@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Is My Website So Slow? How to Find and Fix It | ManicWebmaster</title>
+  <meta name="description" content="Why your website is slow and how to fix it: testing speed properly, the usual culprits from images to plugins, and fixes for WordPress, Wix, and Squarespace.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/why-is-my-website-so-slow/">
+  <meta property="og:title" content="Why Is My Website So Slow? How to Find and Fix It">
+  <meta property="og:description" content="How to test your site the way Google does, what usually causes the slowness, and which fixes are worth your time.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/why-is-my-website-so-slow/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/why-is-my-website-so-slow/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Why Is My Website So Slow? How to Find and Fix It">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Is My Website So Slow? How to Find and Fix It">
+  <meta name="twitter:description" content="How to test your site the way Google does, what usually causes the slowness, and which fixes are worth your time.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/why-is-my-website-so-slow/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Is My Website So Slow? How to Find and Fix It", "description": "Why your website is slow and how to fix it: testing speed properly, the usual culprits from images to plugins, and fixes for WordPress, Wix, and Squarespace.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/why-is-my-website-so-slow/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/why-is-my-website-so-slow/", "keywords": "why is my website so slow, why is my website so slow to load, why is my wordpress website so slow, why is my wix website so slow, how to speed up a small business website, core web vitals"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my website so slow to load?", "acceptedAnswer": {"@type": "Answer", "text": "On most small business sites, it is oversized images, too many plugins or third-party scripts, slow hosting, or no caching. Google's PageSpeed Insights will name the specific files slowing your pages down."}}, {"@type": "Question", "name": "Why is my WordPress website so slow?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a mix of large images, too many plugins, a heavy page builder or theme, no caching, and cheap shared hosting. Resize images, remove unused plugins, add caching, and check your server response time, in that order."}}, {"@type": "Question", "name": "Does website speed affect Google rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as part of page experience, which includes Core Web Vitals, though relevance and content matter more. The bigger cost of a slow site is visitors who leave before it loads."}}, {"@type": "Question", "name": "What is a good PageSpeed Insights score?", "acceptedAnswer": {"@type": "Answer", "text": "PageSpeed Insights shows 90 to 100 as good. More important than the score is passing the Core Web Vitals: main content visible within 2.5 seconds, responses to taps within 200 milliseconds, and very little layout shift."}}, {"@type": "Question", "name": "Why is my Wix or Squarespace website so slow?", "acceptedAnswer": {"@type": "Answer", "text": "You cannot change the hosting on a website builder, so the cause is usually what is on the page: very large images, lots of apps and embeds, animations, video backgrounds, or extremely long pages."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Why is my website so slow", "item": "https://manicwebmaster.com/articles/why-is-my-website-so-slow/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Website speed</p>
+        <h1>Why is my website so slow? Here is how to find out, and fix it.</h1>
+        <p class="dek">A slow site loses visitors before they read a word. Here is how to test yours the way Google does, what usually causes the slowness, and which fixes are worth your time.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>On most small business sites, the cause is oversized images, too many plugins or third-party scripts, or cheap, overloaded hosting. Test your site on mobile with Google's free PageSpeed Insights, fix the biggest problem it flags first, and start with your images. That one change is usually the biggest improvement for the least effort.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#test">Test it properly</a></li>
+          <li><a href="#images">Oversized images</a></li>
+          <li><a href="#plugins">Plugins and builders</a></li>
+          <li><a href="#scripts">Third-party scripts</a></li>
+          <li><a href="#hosting">Slow hosting</a></li>
+          <li><a href="#caching">No caching</a></li>
+          <li><a href="#extras">Fonts, video, sliders</a></li>
+          <li><a href="#builders">Wix and Squarespace</a></li>
+          <li><a href="#order">What to fix first</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">You probably notice it on your own phone: the page sits blank, the menu jumps around, and the photos arrive one strip at a time.</p>
+          <p>Your customers notice too, and they are less patient than you. On a phone, out of the office, they will not wait. They will tap back and pick the next result.</p>
+          <p>The good news is that slow small business websites usually have the same handful of causes, and most of them are fixable without rebuilding anything.</p>
+        </section>
+
+        <section id="test">
+          <h2>First: test it properly</h2>
+          <p>Go to <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>, Google's free speed test, and enter your homepage. Then do the same for your most important service page, because the homepage is not always the slowest.</p>
+          <ul>
+            <li><strong>Look at the Mobile tab first.</strong> It is the harder test and the one that matches most of your visitors.</li>
+            <li><strong>Check the Core Web Vitals.</strong> These are the three measurements Google uses for real-world experience. Largest Contentful Paint is how long the main content takes to appear (good is 2.5 seconds or less). Interaction to Next Paint is how quickly the page responds to a tap (good is 200 milliseconds or less). Cumulative Layout Shift is how much things jump around while loading (good is 0.1 or less).</li>
+            <li><strong>Read the "Diagnostics" list.</strong> It names the specific images, scripts, and files that are slowing the page down.</li>
+            <li><strong>Run it more than once.</strong> Results vary between runs, so do not panic over a single bad number.</li>
+          </ul>
+          <p>Then do the low-tech test: open your site on your own phone over cellular data, not Wi-Fi. If it feels slow to you, it feels slow to customers.</p>
+        </section>
+
+        <section id="images">
+          <h2>1. Your images are far too big</h2>
+          <p>This is the number one cause I find. A photo straight from a modern phone or camera can be 4,000 pixels wide and several megabytes. Upload a few of those to a homepage and the page has to download more data than many entire websites.</p>
+          <ul>
+            <li><strong>Resize before uploading.</strong> Even a full-width banner rarely needs to be more than about 2,000 to 2,500 pixels wide. Smaller images need far less.</li>
+            <li><strong>Compress and use modern formats.</strong> WebP and AVIF files are much smaller than JPEGs and PNGs at the same quality. On WordPress, an image optimization plugin can convert and compress your existing library.</li>
+            <li><strong>Lazy-load images further down the page,</strong> so they only download when someone scrolls to them.</li>
+            <li><strong>But do not lazy-load the main image at the top.</strong> That delays the very thing Google measures as Largest Contentful Paint.</li>
+          </ul>
+        </section>
+
+        <section id="plugins">
+          <h2>2. Too many plugins, or a heavy page builder</h2>
+          <p>On WordPress, every plugin can add its own code to every page, even pages that do not use it. Twenty or thirty plugins, many installed once and forgotten, add up.</p>
+          <ul>
+            <li>Deactivate and delete plugins you are not using.</li>
+            <li>Replace plugins that do one small thing with a heavy footprint, like a whole slider plugin for one image.</li>
+            <li>Be aware that some drag-and-drop page builders produce a lot of extra code. A site built with one can be fast, but it takes more care.</li>
+          </ul>
+          <p>Before removing anything, take a backup. Then remove one plugin at a time and check the site after each.</p>
+        </section>
+
+        <section id="scripts">
+          <h2>3. Third-party scripts are piling up</h2>
+          <p>Anything embedded from another company loads from their servers, on their schedule: chat widgets, booking tools, social media feeds, review badges, embedded maps, YouTube videos, and every tracking pixel from every ad platform you have ever tried.</p>
+          <ul>
+            <li>Remove tracking codes for tools and ad accounts you no longer use.</li>
+            <li>Question each widget: is it bringing in customers, or just decoration?</li>
+            <li>Replace embedded videos and maps with a thumbnail that loads the real thing only when someone clicks it.</li>
+            <li>Load the chat widget after the page, not before it.</li>
+          </ul>
+        </section>
+
+        <section id="hosting">
+          <h2>4. Your hosting is cheap, crowded, or far away</h2>
+          <p>If PageSpeed Insights says to "reduce initial server response time," the delay starts before your page even begins to load. Your server is slow to answer.</p>
+          <p>Common reasons: a bargain shared hosting plan packed with other sites, an outdated PHP version on WordPress, or a server in another part of the world from your customers.</p>
+          <p>A better hosting plan often costs only a few dollars more a month. A content delivery network (CDN), such as Cloudflare's free plan, can also serve copies of your site from locations closer to your visitors.</p>
+        </section>
+
+        <section id="caching">
+          <h2>5. Nothing is being cached</h2>
+          <p>Without caching, WordPress rebuilds every page from scratch for every visitor: running code, querying the database, assembling the result. Caching saves a finished copy and serves that instead.</p>
+          <p>Many good hosts include caching. If yours does not, a caching plugin does the same job. Use one caching tool, not three that fight each other.</p>
+        </section>
+
+        <section id="extras">
+          <h2>6. Fonts, video backgrounds, and sliders</h2>
+          <ul>
+            <li><strong>Fonts:</strong> every font family and weight is another file. Two families in a few weights is plenty.</li>
+            <li><strong>Background videos:</strong> an autoplaying video behind the headline is one of the heaviest things you can put on a page, and it is often the first thing visitors see loading.</li>
+            <li><strong>Sliders and carousels:</strong> they load every slide, and most visitors only see the first one. A single strong image usually works better and loads faster.</li>
+          </ul>
+        </section>
+
+        <section id="builders">
+          <h2>7. Wix and Squarespace sites</h2>
+          <p>On a website builder, you cannot change the hosting or the underlying code, so some of the advice above does not apply. You still control the biggest factors:</p>
+          <ul>
+            <li>Upload reasonably sized images instead of full-resolution originals.</li>
+            <li>Remove apps, widgets, and embeds you do not need. Each one adds code.</li>
+            <li>Go easy on animations, scrolling effects, and background video.</li>
+            <li>Split very long pages, especially image galleries, into several shorter ones.</li>
+          </ul>
+        </section>
+
+        <section class="closing" id="order">
+          <h2>What to fix first</h2>
+          <p>Do not chase a perfect score of 100. The goal is a site that feels quick to a real customer on a real phone. Work in this order, testing again after each step:</p>
+          <div class="soft-card">
+            <b>Speed checklist, in order</b>
+            <ul>
+              <li>Resize and compress your images, starting with the largest.</li>
+              <li>Remove plugins, apps, and widgets you do not need.</li>
+              <li>Remove old tracking codes and swap heavy embeds for click-to-load versions.</li>
+              <li>Turn on caching, and use a CDN if your host supports it.</li>
+              <li>Upgrade or move hosting if the server response is still slow.</li>
+              <li>If the site is still slow after all of that, the build itself may be the problem.</li>
+            </ul>
+          </div>
+          <p class="mw-related">Speed is one of five common reasons a site does not bring in customers. Read <a href="/articles/dfw-business-website-not-bringing-customers/">the other four</a>, or check <a href="/articles/website-not-showing-up-on-google/">why your site might not be showing up on Google</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Want me to speed it up?</h2>
+          <p>Text me your website address. I will run the tests, tell you what is actually slowing it down, and give you a price before any paid work starts. Most speed fixes fall in my $200 to $300 range.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="My website is slow. Can you take a look and tell me what is causing it?">Text Matt the URL</a>
+            <a class="button" href="/fix/">See website fixes</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>Why is my website so slow to load?</h3>
+            <p>On most small business sites, it is oversized images, too many plugins or third-party scripts, slow hosting, or no caching. Google's PageSpeed Insights will name the specific files slowing your pages down.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is my WordPress website so slow?</h3>
+            <p>Usually a mix of large images, too many plugins, a heavy page builder or theme, no caching, and cheap shared hosting. Resize images, remove unused plugins, add caching, and check your server response time, in that order.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does website speed affect Google rankings?</h3>
+            <p>Yes, as part of page experience, which includes Core Web Vitals, though relevance and content matter more. The bigger cost of a slow site is visitors who leave before it loads.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is a good PageSpeed Insights score?</h3>
+            <p>PageSpeed Insights shows 90 to 100 as good. More important than the score is passing the Core Web Vitals: main content visible within 2.5 seconds, responses to taps within 200 milliseconds, and very little layout shift.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is my Wix or Squarespace website so slow?</h3>
+            <p>You cannot change the hosting on a website builder, so the cause is usually what is on the page: very large images, lots of apps and embeds, animations, video backgrounds, or extremely long pages.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

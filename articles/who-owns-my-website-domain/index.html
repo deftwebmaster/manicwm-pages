@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Owns My Website Domain? How to Check | ManicWebmaster</title>
+  <meta name="description" content="How to find out who owns your website domain and who hosts your site, what to do if a former designer controls them, and how to keep them in your name.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/who-owns-my-website-domain/">
+  <meta property="og:title" content="Who Owns My Website Domain? How to Check, and How to Get It Back">
+  <meta property="og:description" content="If your web designer disappeared tomorrow, could you still change your website? Here is how to find out who controls your domain, hosting, and email.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/who-owns-my-website-domain/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/who-owns-my-website-domain/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Who Owns My Website Domain? How to Check, and How to Get It Back">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Who Owns My Website Domain? How to Check, and How to Get It Back">
+  <meta name="twitter:description" content="If your web designer disappeared tomorrow, could you still change your website? Here is how to find out who controls your domain, hosting, and email.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/who-owns-my-website-domain/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Who Owns My Website Domain? How to Check, and How to Get It Back", "description": "How to find out who owns your website domain and who hosts your site, what to do if a former designer controls them, and how to keep them in your name.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/who-owns-my-website-domain/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/who-owns-my-website-domain/", "keywords": "who owns my website domain, who owns my website, who hosts my website, how to find out who owns a domain, transfer domain from web designer, domain expired"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find out who owns my website domain?", "acceptedAnswer": {"@type": "Answer", "text": "Look up the domain at lookup.icann.org to see which registrar it is with, then log in to that registrar. Public lookups usually hide the owner's name for privacy, so the registrar account is where you confirm whose name it is in."}}, {"@type": "Question", "name": "Who owns my website, me or my web designer?", "acceptedAnswer": {"@type": "Answer", "text": "Whoever is named as the registrant and controls the accounts, plus whatever your contract says. It should be you. If the domain or hosting sits in your designer's account, ask them to move it into an account in your name."}}, {"@type": "Question", "name": "How do I find out who hosts my website?", "acceptedAnswer": {"@type": "Answer", "text": "Check who pays the hosting bill, look for a website builder like Wix or Squarespace, or use a free hosting checker, which looks up the company that owns the server your site is on."}}, {"@type": "Question", "name": "What happens if my domain expires?", "acceptedAnswer": {"@type": "Answer", "text": "Your website and email stop working. There is usually a grace period to renew at the normal price, then a redemption period with a higher fee. After that, the domain is released and anyone can register it, so contact your registrar right away."}}, {"@type": "Question", "name": "How do I transfer my domain from my old web designer?", "acceptedAnswer": {"@type": "Answer", "text": "Ask them to move it into your account at the same registrar, or to unlock it and send you the transfer authorization code so you can move it to a registrar you choose. If they cannot be reached, contact the registrar with proof that the domain belongs to your business."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Who owns my website domain", "item": "https://manicwebmaster.com/articles/who-owns-my-website-domain/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Website ownership</p>
+        <h1>Who owns my website domain? How to check, and how to get it back.</h1>
+        <p class="dek">If your web designer disappeared tomorrow, could you still update your website, renew your domain, and keep your email working? Here is how to find out who really controls them, and how to take control if it is not you.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>Look up your domain with ICANN's free lookup tool to see which company it is registered with, then try to log in to your account there. If you cannot, or the account belongs to someone else, you do not fully control your domain. Ask whoever has it to move it into an account in your name. If they will not or cannot, the registrar has a process for proving you are the rightful owner.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#what-you-own">What to check</a></li>
+          <li><a href="#lookup">Where it is registered</a></li>
+          <li><a href="#hosting">Who hosts it</a></li>
+          <li><a href="#whose-name">Whose name it is in</a></li>
+          <li><a href="#get-it-back">Getting it back</a></li>
+          <li><a href="#expired">If it expired</a></li>
+          <li><a href="#keep-it">Keep it yours</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">It usually comes up at the worst moment. The site needs a change, the person who built it is not answering, and nobody knows the password to anything.</p>
+          <p>Sometimes it is worse: the domain quietly expired because the renewal notices went to a former employee's inbox, and the website and the business email stopped working on the same morning.</p>
+          <p>Your domain name is the most important thing you own online. Your website, your email, and every link anyone has ever shared depend on it. Here is how to find out who controls yours.</p>
+        </section>
+
+        <section id="what-you-own">
+          <h2>1. Know what you are checking</h2>
+          <p>"My website" is really three or four separate things, and each can live in a different account owned by a different person:</p>
+          <ul>
+            <li><strong>The domain:</strong> your address, like <code>yourbusiness.com</code>, registered with a company called a registrar.</li>
+            <li><strong>The DNS:</strong> the settings that point your domain to your website and email. Often managed at the registrar, but sometimes somewhere else, such as Cloudflare.</li>
+            <li><strong>The hosting:</strong> where the website itself lives. A hosting company, or a website builder like Wix, Squarespace, or Shopify.</li>
+            <li><strong>The email:</strong> usually Google Workspace or Microsoft 365, sometimes your hosting company.</li>
+          </ul>
+          <p>You need to be able to log in to all of them. Not just know who has them.</p>
+        </section>
+
+        <section id="lookup">
+          <h2>2. Find out where your domain is registered</h2>
+          <p>Go to <a href="https://lookup.icann.org/" rel="noopener">ICANN Lookup</a>, the official lookup tool from the organization that coordinates domain names, and enter your domain. You will see:</p>
+          <ul>
+            <li><strong>The registrar:</strong> the company your domain is registered with, such as GoDaddy, Namecheap, Squarespace Domains, or Cloudflare.</li>
+            <li><strong>The expiration date:</strong> write it down. If it is soon and nobody is sure auto-renew is on, deal with that first.</li>
+            <li><strong>The name servers:</strong> these tell you where your DNS is managed.</li>
+          </ul>
+          <p>What you probably will not see is the owner's name. Most registrars now hide personal contact details from public lookups for privacy. A hidden owner is normal and does not mean anything is wrong. It just means the lookup cannot answer the question for you, and the registrar account can.</p>
+        </section>
+
+        <section id="hosting">
+          <h2>3. Find out who hosts your website and email</h2>
+          <ul>
+            <li><strong>Follow the money.</strong> Who pays the hosting bill? Search your email and card statements for hosting company names. If you have never paid a hosting bill, someone else is paying it, and they control it.</li>
+            <li><strong>Website builders are easy to spot.</strong> Wix, Squarespace, and Shopify sites usually show it in the page code or the browser tab icon, and you would have an account there.</li>
+            <li><strong>For other hosting,</strong> a free "who is hosting this site" checker looks up the company that owns the server your site is on.</li>
+            <li><strong>For email,</strong> a free MX record lookup shows which service handles mail for your domain.</li>
+          </ul>
+        </section>
+
+        <section id="whose-name">
+          <h2>4. Whose name is it actually in?</h2>
+          <p>Log in to the registrar. If you can, check these, because "I can log in" and "I own it" are not quite the same thing:</p>
+          <ul>
+            <li><strong>Registrant name and organization:</strong> this should be you or your business, not your web designer or their company.</li>
+            <li><strong>Registrant email:</strong> it should be an address you control. Ideally not an address on the same domain, because if the domain lapses, that email stops working right when you need it to recover the domain.</li>
+            <li><strong>Whose account it is in:</strong> a domain can list you as the registrant but still sit inside your designer's account, where only they can manage it.</li>
+            <li><strong>Auto-renew and payment:</strong> make sure auto-renew is on and the card on file is current.</li>
+            <li><strong>Two-factor sign-in:</strong> turn it on. A hijacked registrar account means a hijacked website and email.</li>
+          </ul>
+        </section>
+
+        <section id="get-it-back">
+          <h2>5. If someone else controls it</h2>
+          <p>Most of the time this is not a dispute. A designer registered it for convenience years ago, and nobody thought about it since.</p>
+          <h3>Ask first</h3>
+          <p>Ask them to move the domain into an account in your name. They can either move it to your account at the same registrar, or unlock it and give you a transfer authorization code (sometimes called an EPP code) so you can transfer it to a registrar you choose. Ask for the hosting and DNS logins at the same time.</p>
+          <p>Be aware that registrars often block another transfer for a while, commonly 30 to 60 days, after a domain changes registrar or owner. That is a security measure, not a problem.</p>
+          <h3>If they will not answer or cannot be found</h3>
+          <p>Contact the registrar's support team directly. Registrars have processes for proving ownership, and they will usually ask for documents such as your business registration, invoices showing you paid for the domain or website, or ID matching the registrant details. It is much easier if the registrant listed is you or your business, which is one more reason to check that now.</p>
+          <p>If it turns into a genuine dispute with someone who refuses to hand it over, talk to an attorney. Do not let it drag on while the expiration date gets closer.</p>
+        </section>
+
+        <section id="expired">
+          <h2>6. If your domain has expired</h2>
+          <p>Move fast, but do not panic. Domains do not vanish the moment they expire. There is usually a grace period when you can still renew at the normal price, followed by a redemption period when you can still recover it for a higher fee. After that, it is released and anyone can register it.</p>
+          <p>Contact the registrar the same day you notice. If the domain is in someone else's account, this is exactly when you need them to cooperate, so reach out to them too.</p>
+        </section>
+
+        <section class="closing" id="keep-it">
+          <h2>How to keep it yours</h2>
+          <p>Ten minutes now saves a very bad week later.</p>
+          <div class="soft-card">
+            <b>Website ownership checklist</b>
+            <ul>
+              <li>The domain sits in a registrar account you own and can log in to.</li>
+              <li>The registrant is your business, with an email address you control.</li>
+              <li>Auto-renew is on, the card is current, and you renewed for several years.</li>
+              <li>Two-factor sign-in is on for the registrar, hosting, and email accounts.</li>
+              <li>Designers and developers get their own access, not your password.</li>
+              <li>You keep a one-page record of your registrar, DNS, hosting, and email providers.</li>
+            </ul>
+          </div>
+          <p class="mw-related">Hiring someone new? Read <a href="/articles/hiring-dfw-local-business-web-designer/">what to look for in a web designer</a>. Untangling an old setup can also explain <a href="/articles/website-contact-form-not-sending-email/">why your contact form stopped sending email</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Need help untangling it?</h2>
+          <p>Text me your domain. I will find out where everything lives, help you get access, and make sure your domain, hosting, and email end up in your name. You will know the price before any paid work starts.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="I am not sure who controls my website domain and hosting. Can you help me sort it out?">Text Matt</a>
+            <a class="button" href="/fix/">See website fixes</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>How do I find out who owns my website domain?</h3>
+            <p>Look up the domain at lookup.icann.org to see which registrar it is with, then log in to that registrar. Public lookups usually hide the owner's name for privacy, so the registrar account is where you confirm whose name it is in.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Who owns my website, me or my web designer?</h3>
+            <p>Whoever is named as the registrant and controls the accounts, plus whatever your contract says. It should be you. If the domain or hosting sits in your designer's account, ask them to move it into an account in your name.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I find out who hosts my website?</h3>
+            <p>Check who pays the hosting bill, look for a website builder like Wix or Squarespace, or use a free hosting checker, which looks up the company that owns the server your site is on.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if my domain expires?</h3>
+            <p>Your website and email stop working. There is usually a grace period to renew at the normal price, then a redemption period with a higher fee. After that, the domain is released and anyone can register it, so contact your registrar right away.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I transfer my domain from my old web designer?</h3>
+            <p>Ask them to move it into your account at the same registrar, or to unlock it and send you the transfer authorization code so you can move it to a registrar you choose. If they cannot be reached, contact the registrar with proof that the domain belongs to your business.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page vs Website: What&#x27;s the Difference? | ManicWebmaster</title>
+  <meta name="description" content="Landing page vs website for small businesses: what each one does, when one page is enough, when you need a full site, and which to use for ads.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://manicwebmaster.com/articles/landing-page-vs-website/">
+  <meta property="og:title" content="Landing Page vs Website: Which Does Your Business Need?">
+  <meta property="og:description" content="They do different jobs. Here is the difference, when one page is enough, and when it is not.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://manicwebmaster.com/articles/landing-page-vs-website/">
+  <meta property="og:site_name" content="ManicWebmaster">
+  <meta property="og:image" content="https://manicwebmaster.com/articles/landing-page-vs-website/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Landing Page vs Website: Which Does Your Business Need?">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Landing Page vs Website: Which Does Your Business Need?">
+  <meta name="twitter:description" content="They do different jobs. Here is the difference, when one page is enough, and when it is not.">
+  <meta name="twitter:image" content="https://manicwebmaster.com/articles/landing-page-vs-website/social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Landing Page vs Website: Which One Does Your Business Need?", "description": "Landing page vs website for small businesses: what each one does, when one page is enough, when you need a full site, and which to use for ads.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://manicwebmaster.com/articles/landing-page-vs-website/social.jpg", "author": {"@type": "Person", "name": "Matt Livingston", "url": "https://mattlivingston.com/"}, "publisher": {"@type": "Organization", "@id": "https://manicwebmaster.com/#business", "name": "ManicWebmaster", "logo": {"@type": "ImageObject", "url": "https://manicwebmaster.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://manicwebmaster.com/articles/landing-page-vs-website/", "keywords": "landing page vs website, landing page vs website difference, landing page or website for google ads, do i need a website if i have a landing page, is a landing page enough for a small business"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between a landing page and a website?", "acceptedAnswer": {"@type": "Answer", "text": "A website is a group of pages that explains your whole business and helps people find you over time. A landing page is a single page with one job, such as getting a booking or a download, usually built for a specific offer, ad, or campaign."}}, {"@type": "Question", "name": "Is a landing page enough for a small business?", "acceptedAnswer": {"@type": "Answer", "text": "Often, to start. If you sell one main thing, are testing a new offer, or mostly get customers through referrals, one strong page can do the job. If you offer several services or want to be found on Google for each of them, you will need a full website."}}, {"@type": "Question", "name": "Should I send Google Ads traffic to my homepage or a landing page?", "acceptedAnswer": {"@type": "Answer", "text": "A landing page. A page that matches the ad and asks for one action usually turns more clicks into customers, and Google considers landing page experience when it sets your Quality Score."}}, {"@type": "Question", "name": "Can a landing page rank on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for your business name and a narrow set of closely related searches. One page cannot rank for many different services or locations, because each page can only be about so many things."}}, {"@type": "Question", "name": "Do I need a website if I have a landing page?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily right away. You need a full website when customers need more information before they buy, when you offer several services, or when you want steady search traffic without paying for ads."}}]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #141414;
+      --soft-ink: #4c4d50;
+      --quiet: #7a7b7c;
+      --paper: #faf8f2;
+      --paper-deep: #eee8dc;
+      --white: #fffdf8;
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.22);
+      --accent: #151515;
+      --cyan: #00b8df;
+      --rose: #e84676;
+      --container: 1120px;
+      --measure: 720px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 184, 223, 0.1), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #f7f2e9 62%, #f1eadf);
+      color: var(--ink);
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .measure {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+    }
+
+    .site-top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.46);
+    }
+
+    .site-top-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--ink);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--quiet);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 76px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(38px, 7vw, 76px);
+    }
+
+    .eyebrow {
+      color: var(--quiet);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.02;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: 18px;
+      font-size: clamp(3rem, 6.6vw, 5.9rem);
+    }
+
+    .dek {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--soft-ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .answer {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      padding: clamp(30px, 5vw, 52px) 0;
+    }
+
+    .answer b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .answer p {
+      color: var(--soft-ink);
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .article-layout {
+      display: grid;
+      gap: clamp(38px, 7vw, 72px);
+      padding-top: clamp(48px, 8vw, 86px);
+    }
+
+    .toc {
+      color: var(--quiet);
+      font-size: 0.92rem;
+    }
+
+    .toc b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 9px;
+      list-style-position: inside;
+    }
+
+    .toc a {
+      color: var(--soft-ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+    }
+
+    article {
+      width: min(100%, var(--measure));
+    }
+
+    article > * + * {
+      margin-top: 24px;
+    }
+
+    article section + section {
+      margin-top: clamp(54px, 9vw, 92px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    p, li {
+      color: var(--soft-ink);
+    }
+
+    article p,
+    article li {
+      font-size: 1.06rem;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.4vw, 1.48rem);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.6rem;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note {
+      border-left: 3px solid var(--ink);
+      margin-block: 34px;
+      padding: 4px 0 4px 22px;
+    }
+
+    .note p {
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2.3vw, 1.42rem);
+      line-height: 1.48;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .soft-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      margin-top: clamp(60px, 9vw, 96px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: #151515;
+      color: var(--paper);
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      color: var(--paper);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      color: rgba(250, 248, 242, 0.74);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 242, 0.28);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(42px, 7vw, 72px);
+    }
+
+    .closing {
+      padding-top: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 42px;
+      color: var(--quiet);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (min-width: 940px) {
+      .article-layout {
+        grid-template-columns: 220px minmax(0, var(--measure));
+        justify-content: center;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .site-top-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 13vw, 4.35rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    .cost-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+    .cost-table th,
+    .cost-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cost-table th { color: var(--quiet); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .cost-table td { color: var(--soft-ink); }
+    .cost-table td:first-child { color: var(--ink); font-weight: 700; }
+    article code { padding: 2px 6px; border-radius: 4px; background: var(--paper-deep); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .faq-item p + p { margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/studio.css?v=20261128d">
+  <link rel="stylesheet" href="/assets/css/site-menu.css">
+  <script src="/assets/js/site-menu.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261207d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manicwebmaster.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://manicwebmaster.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Landing page vs website", "item": "https://manicwebmaster.com/articles/landing-page-vs-website/"}]}</script>
+</head>
+<body class="mw-articles">
+  <div class="studio-bar">
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" width="48" height="32" alt=""><span>ManicWebmaster</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/design/">Web Design</a><a href="/fix/">Website Fixes</a><a href="/logos/">Logos</a><a href="/graphics/">Graphic Design</a><a href="/portfolio/">Portfolio</a><a href="https://manicwebmaster.com/#homepage-inquiry-form">Contact</a></nav>
+    </header>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="wrap measure">
+        <p class="eyebrow">Website planning</p>
+        <h1>Landing page vs website: which one does your business need?</h1>
+        <p class="dek">People use the two words interchangeably, but they do different jobs. Here is the difference, when one page is enough, and when it is not.</p>
+      </div>
+    </header>
+
+    <section class="answer" id="answer">
+      <div class="wrap measure">
+        <b>Short answer</b>
+        <p>A website is your business's permanent home: several pages that explain what you do and help people find you on Google. A landing page is a single page with one job, usually built for one offer, campaign, or ad. Most businesses need a website eventually. Many should start with one strong page. And anyone running ads should send that traffic to a landing page, not the homepage.</p>
+      </div>
+    </section>
+
+    <div class="wrap article-layout" id="guide">
+      <aside class="toc" aria-label="Table of contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#difference">The difference</a></li>
+          <li><a href="#homepage">Your homepage is not one</a></li>
+          <li><a href="#one-page">When one page is enough</a></li>
+          <li><a href="#full-website">When you need a website</a></li>
+          <li><a href="#ads">Running ads</a></li>
+          <li><a href="#both">Having both</a></li>
+          <li><a href="#what-it-needs">What a landing page needs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section id="intro">
+          <p class="lead">"Do I need a whole website, or can I just get a landing page?"</p>
+          <p>It is a good question, and it usually comes from someone who wants to spend their money sensibly. The honest answer depends on where your customers come from and what you need them to do.</p>
+          <p>Here is how to tell which one you need, without the marketing jargon.</p>
+        </section>
+
+        <section id="difference">
+          <h2>1. The difference, side by side</h2>
+          <p>A website explains your business. A landing page asks for one thing.</p>
+          <div class="table-scroll">
+            <table class="cost-table">
+              <thead>
+                <tr><th scope="col"></th><th scope="col">Website</th><th scope="col">Landing page</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Job</td><td>Explain the whole business and build trust over time</td><td>Get one specific action: a call, a booking, a download, a purchase</td></tr>
+                <tr><td>Pages</td><td>Several: home, services, about, contact, and so on</td><td>One</td></tr>
+                <tr><td>Where visitors come from</td><td>Google searches, referrals, word of mouth, your business card</td><td>Ads, emails, social posts, QR codes, one campaign</td></tr>
+                <tr><td>Navigation</td><td>A full menu, so people can explore</td><td>Little or none, so people stay focused</td></tr>
+                <tr><td>Success looks like</td><td>Steady inquiries and search visibility over months and years</td><td>A high share of visitors taking the one action</td></tr>
+                <tr><td>Lifespan</td><td>Years</td><td>As long as the offer or campaign runs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="homepage">
+          <h2>2. Your homepage is not a landing page</h2>
+          <p>This is where most confusion starts. A homepage is the front door for everyone: new customers, returning customers, job seekers, people checking whether you are open on Saturday. It has to point all of them somewhere useful, so it offers lots of choices.</p>
+          <p>A landing page serves one kind of visitor who arrived for one reason. It removes the other choices on purpose.</p>
+          <p>That is why sending paid ad traffic to your homepage wastes money. Someone clicked an ad for "same-day AC repair," and they land on a page about your company history, your full list of services, and a menu with eight options. Some of them will find their way. Many will hit the back button.</p>
+        </section>
+
+        <section id="one-page">
+          <h2>3. When a single page is enough</h2>
+          <p>One well-built page is the right starting point more often than people think:</p>
+          <ul>
+            <li><strong>You are new and testing an offer.</strong> Get one clear page live, learn what people ask, then expand.</li>
+            <li><strong>You sell one main thing.</strong> A solo service, a single product, an event, a course, or a book.</li>
+            <li><strong>Most customers already know your name.</strong> They find you through referrals and just need somewhere to check you out and get in touch.</li>
+            <li><strong>Budget or time is tight.</strong> One finished page beats a five-page site that stays half-done for a year.</li>
+          </ul>
+          <p>For a live example, the page for my free ebook, <a href="/make-the-damn-page/">Make the Damn Page</a>, is a landing page. It has one job: get the right reader to download the book.</p>
+          <p>The limit is search. A single page can show up when people search your business name and a few closely related phrases. It will struggle to rank for several different services or towns, because Google ranks pages, and one page can only be about so many things.</p>
+        </section>
+
+        <section id="full-website">
+          <h2>4. When you need a full website</h2>
+          <ul>
+            <li><strong>You offer several services people search for separately.</strong> "Water heater repair" and "drain cleaning" each deserve their own page if you want to rank for both.</li>
+            <li><strong>You serve several areas.</strong> A Fort Worth customer wants to see that you work in Fort Worth.</li>
+            <li><strong>Customers research before they buy.</strong> Bigger purchases need room for pricing, process, examples, reviews, and answers to common questions.</li>
+            <li><strong>You want customers to find you without ads.</strong> Steady search traffic comes from a site with useful pages about what you do.</li>
+            <li><strong>You need to look established.</strong> For many buyers, a full site with real detail is part of how they decide you are legitimate.</li>
+          </ul>
+        </section>
+
+        <section id="ads">
+          <h2>5. Running ads? Use a landing page</h2>
+          <p>If you pay for clicks from Google Ads, Facebook, or anywhere else, send them to a page built for that ad. Google even considers your landing page experience when it decides your ad's Quality Score, which affects what you pay.</p>
+          <ul>
+            <li><strong>Match the ad.</strong> The headline should repeat the promise the person just clicked on.</li>
+            <li><strong>One action.</strong> One clear button or phone number, repeated where it makes sense, not five different options.</li>
+            <li><strong>Little or no menu.</strong> Fewer exits means more people take the action.</li>
+            <li><strong>Fast on phones.</strong> Most ad clicks happen on a phone, often on a cellular connection.</li>
+            <li><strong>One page per offer.</strong> Separate pages for separate ads tell you which offer actually works.</li>
+          </ul>
+        </section>
+
+        <section id="both">
+          <h2>6. Most businesses end up with both</h2>
+          <p>The usual answer is not either-or. Your website is home base, and landing pages are temporary rooms you add for a campaign, a seasonal offer, or a new service you are testing.</p>
+          <p>Build those landing pages on your own domain, like <code>yourbusiness.com/spring-tune-up</code>, rather than on a separate platform. It keeps everything under your name, avoids another monthly subscription, and any links or attention the page earns help your main site too.</p>
+        </section>
+
+        <section class="closing" id="what-it-needs">
+          <h2>What a good landing page needs</h2>
+          <p>Whether it is your only page or one of many, a landing page that works covers the same ground, in roughly this order:</p>
+          <div class="soft-card">
+            <b>Landing page checklist</b>
+            <ul>
+              <li><strong>Opening:</strong> what this is and who it is for, in plain words.</li>
+              <li><strong>Outcome:</strong> what the visitor gets or what changes for them.</li>
+              <li><strong>Offer:</strong> what is included, what it costs, and how it works.</li>
+              <li><strong>Fit:</strong> who it is for, and who it is not for.</li>
+              <li><strong>Proof:</strong> reviews, examples, numbers, or credentials that back up the claims.</li>
+              <li><strong>Friction reducers:</strong> answers to the questions that make people hesitate.</li>
+              <li><strong>Call to action:</strong> one clear next step, and what happens after they take it.</li>
+            </ul>
+          </div>
+          <p class="mw-related">This is the structure my free ebook, <a href="/make-the-damn-page/">Make the Damn Page</a>, walks through chapter by chapter. Weighing up a full site instead? See <a href="/articles/small-business-website-cost/">what a small business website costs</a>.</p>
+        </section>
+
+        <section class="cta" id="contact">
+          <h2>Not sure which one you need?</h2>
+          <p>Text me what you sell and where your customers come from. I will tell you whether a landing page, a full website, or both makes sense right now. I build all three.</p>
+          <div class="cta-actions">
+            <a class="button primary sms-link" data-sms="I read your landing page vs website article. Can you tell me which one I need?">Text Matt</a>
+            <a class="button" href="/design/">See website design</a>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq-item">
+            <h3>What is the difference between a landing page and a website?</h3>
+            <p>A website is a group of pages that explains your whole business and helps people find you over time. A landing page is a single page with one job, such as getting a booking or a download, usually built for a specific offer, ad, or campaign.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is a landing page enough for a small business?</h3>
+            <p>Often, to start. If you sell one main thing, are testing a new offer, or mostly get customers through referrals, one strong page can do the job. If you offer several services or want to be found on Google for each of them, you will need a full website.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Should I send Google Ads traffic to my homepage or a landing page?</h3>
+            <p>A landing page. A page that matches the ad and asks for one action usually turns more clicks into customers, and Google considers landing page experience when it sets your Quality Score.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can a landing page rank on Google?</h3>
+            <p>Yes, for your business name and a narrow set of closely related searches. One page cannot rank for many different services or locations, because each page can only be about so many things.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do I need a website if I have a landing page?</h3>
+            <p>Not necessarily right away. You need a full website when customers need more information before they buy, when you offer several services, or when you want steady search traffic without paying for ads.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/" aria-label="ManicWebmaster home"><img src="/assets/manicwebmaster-logo.webp" alt="" width="39" height="26"><span>ManicWebmaster</span></a><p>Independent design &amp; development.<br>Based in Dallas–Fort Worth, Texas.<br>Working with clients everywhere.</p></div><nav class="footer-group" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul class="footer-links"><li><a href="/fix/">Website fixes</a></li><li><a href="/design/">Website design</a></li><li><a href="/logos/">Logos &amp; identity</a></li><li><a href="/branding/">Branding</a></li><li><a href="/graphics/">Graphic design</a></li><li><a href="/world-building/">World-building</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul class="footer-links"><li><a href="/portfolio/">Portfolio</a></li><li><a href="/veyra/">Veyra Scholarium</a></li><li><a href="/digital-relics-archive/">Digital Relics Archive</a></li><li><a href="/brands-from-parallel-worlds/">Brands from Parallel Worlds</a></li><li><a href="/articles/">Articles</a></li><li><a href="https://deadrock.dev/">deadrock.dev</a></li></ul></nav><nav class="footer-group" aria-labelledby="footer-tools"><h2 id="footer-tools">Free tools</h2><ul class="footer-links"><li><a href="/tools/">All tools</a></li><li><a href="/tools/business-card-designer/">CardCraft</a></li><li><a href="/tools/sharespark/">ShareSpark</a></li><li><a href="/tools/launch-hero/">Launch Hero</a></li><li><a href="/make-the-damn-page/">Make the Damn Page (ebook)</a></li></ul></nav></div><div class="footer-base"><p>© <span data-current-year>2026</span> ManicWebmaster · Matt Livingston</p><a href="#top">Back to top</a></div></div></footer>
+
+  <script>
+    const PHONE = '+14694287145';
+    document.querySelectorAll('.sms-link').forEach(a => {
+      const body = encodeURIComponent('Hey Matt, ' + a.dataset.sms);
+      a.href = `sms:${PHONE}?&body=${body}`;
+    });
+  </script>
+<script>document.querySelectorAll("[data-current-year]").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
