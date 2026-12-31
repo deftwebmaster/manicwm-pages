@@ -33,6 +33,12 @@
         });
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error('Unconfirmed submission');
+        if (typeof window.mwTrackEvent === 'function') {
+          window.mwTrackEvent('generate_lead', {
+            form_id: 'project-inquiry',
+            page_path: location.pathname
+          });
+        }
         form.reset();
         setAttribution();
         status.textContent = 'Your inquiry has been sent. Opening your confirmation…';
